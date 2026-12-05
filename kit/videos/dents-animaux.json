@@ -1,0 +1,154 @@
+{
+ "id": "dents-animaux",
+ "scene": "machoire",
+ "fond": [
+  "#27506b",
+  "#2a4b6c",
+  "#2e456b",
+  "#334069",
+  "#383a66",
+  "#3d3462"
+ ],
+ "objets": [
+  {
+   "nom": "LA POULE",
+   "fig": "poule",
+   "n": 0,
+   "levre": "#ffb11f",
+   "texte": "AUCUNE DENT !",
+   "precis": "UN BEC, MAIS ZÉRO DENT",
+   "titre": [
+    "UN ANIMAL A",
+    "14 000 DENTS ?"
+   ]
+  },
+  {
+   "nom": "LE LAPIN",
+   "fig": "lapin",
+   "n": 28,
+   "dent": "carre",
+   "levre": "#e2d9ce",
+   "precis": "ELLES POUSSENT TOUTE SA VIE",
+   "dt": 1.6
+  },
+  {
+   "nom": "LE CHAT",
+   "fig": "chat",
+   "n": 30,
+   "dent": "pointe",
+   "levre": "#f0a04a",
+   "precis": "ADULTE",
+   "dt": 1.8
+  },
+  {
+   "nom": "TOI",
+   "fig": "toi",
+   "n": 32,
+   "dent": "carre",
+   "levre": "#e8908a",
+   "precis": "ADULTE, DENTS DE SAGESSE COMPRISES",
+   "dt": 2.0
+  },
+  {
+   "nom": "LE CHIEN",
+   "fig": "chien",
+   "n": 42,
+   "dent": "pointe",
+   "levre": "#c98a4b",
+   "precis": "ADULTE",
+   "dt": 2.9
+  },
+  {
+   "nom": "LE COCHON",
+   "fig": "cochon",
+   "n": 44,
+   "dent": "carre",
+   "levre": "#f6a9b8",
+   "precis": "ADULTE",
+   "dt": 2.9
+  },
+  {
+   "nom": "LE CROCODILE DU NIL",
+   "fig": "crocodile",
+   "n": 66,
+   "dent": "pointe",
+   "levre": "#5f9a46",
+   "aff": {
+    "pre": "≈ "
+   },
+   "precis": "64 À 68, ET ELLES REPOUSSENT",
+   "dt": 3.0,
+   "titre": [
+    "ACCROCHE-TOI,",
+    "ÇA GRIMPE !"
+   ]
+  },
+  {
+   "nom": "LE GRAND DAUPHIN",
+   "fig": "dauphin",
+   "n": 104,
+   "dent": "pointe",
+   "levre": "#7fa6cc",
+   "aff": {
+    "pre": "JUSQU'À "
+   },
+   "precis": "72 À 104 SELON LES INDIVIDUS",
+   "dt": 3.0
+  },
+  {
+   "nom": "LE REQUIN BLANC",
+   "fig": "requin",
+   "n": 300,
+   "dent": "pointe",
+   "levre": "#7f8fa6",
+   "aff": {
+    "pre": "≈ "
+   },
+   "precis": "SUR PLUSIEURS RANGÉES",
+   "dt": 3.1
+  },
+  {
+   "nom": "L'ESCARGOT",
+   "fig": "escargot",
+   "n": 14000,
+   "dent": "rape",
+   "levre": "#d8b98c",
+   "aff": {
+    "pre": "≈ "
+   },
+   "precis": "MINUSCULES, SUR SA LANGUE",
+   "dt": 3.8,
+   "titre": [
+    "LE CHAMPION EST",
+    "TOUT PETIT !"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET TES DENTS",
+    "DE LAIT ?"
+   ],
+   "nom": "ENFANT, TU EN AS",
+   "texte": "20 SEULEMENT"
+  }
+ ],
+ "finFig": 3,
+ "finN": 20,
+ "finPrecis": "ELLES TOMBENT, LES AUTRES POUSSENT",
+ "queue": 2.6,
+ "publication": {
+  "titre": "Un animal a 14 000 dents ? Le champion va te surprendre",
+  "description": "Nombre de dents chez l'adulte : poule 0, aucun oiseau actuel n'a de dents (Britannica) ; lapin 28 (PDSA), chat 30 (VCA), humain 32 avec les dents de sagesse et 20 dents de lait chez l'enfant (Manuels MSD), chien 42 (Manuel vétérinaire MSD), cochon 44 ; crocodile du Nil 64 à 68 (zoo de San Diego) ; grand dauphin 72 à 104 selon les individus (SeaWorld, Georgia Aquarium) ; requin blanc ≈ 300 au total, sur plusieurs rangées (National Geographic) ; escargot de jardin ≈ 14 000 minuscules dents sur sa langue râpeuse, la radula (estimation, How It Works). Et toi, tu as encore tes dents de sagesse ?",
+  "hashtags": [
+   "#animaux",
+   "#dents",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

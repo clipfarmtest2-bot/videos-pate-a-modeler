@@ -1,0 +1,111 @@
+{
+ "id": "eau-cachee",
+ "scene": "pluie",
+ "fond": [
+  "#7f9cc4",
+  "#7592bb",
+  "#6a86b0",
+  "#5f79a3",
+  "#556c95",
+  "#4b6088"
+ ],
+ "objets": [
+  {
+   "nom": "UNE TOMATE",
+   "fig": "tomate",
+   "litres": 13,
+   "titre": [
+    "13 LITRES D'EAU",
+    "POUR UNE TOMATE ?"
+   ]
+  },
+  {
+   "nom": "UNE TRANCHE DE PAIN",
+   "fig": "pain",
+   "litres": 40,
+   "dt": 1.8
+  },
+  {
+   "nom": "UNE POMME",
+   "fig": "pomme",
+   "litres": 125,
+   "dt": 1.9
+  },
+  {
+   "nom": "UNE TASSE DE CAFÉ",
+   "fig": "cafe",
+   "litres": 140,
+   "dt": 2.0,
+   "titre": [
+    "ET TON CAFÉ",
+    "DU MATIN ?"
+   ]
+  },
+  {
+   "nom": "UN VERRE DE LAIT",
+   "fig": "lait",
+   "litres": 250,
+   "dt": 3.0
+  },
+  {
+   "nom": "UNE TABLETTE DE CHOCOLAT",
+   "fig": "chocolat",
+   "litres": 1700,
+   "dt": 3.2,
+   "titre": [
+    "ET POUR TON",
+    "GOÛTER ?"
+   ]
+  },
+  {
+   "nom": "UN T-SHIRT EN COTON",
+   "fig": "tshirt",
+   "litres": 2700,
+   "dt": 3.2,
+   "titre": [
+    "ET DANS TON",
+    "ARMOIRE ?"
+   ]
+  },
+  {
+   "nom": "UN JEAN",
+   "fig": "jean",
+   "litres": 7500,
+   "dt": 3.3
+  },
+  {
+   "nom": "1 KG DE BŒUF",
+   "fig": "boeuf",
+   "litres": 15000,
+   "dt": 3.8,
+   "titre": [
+    "LE PLUS",
+    "ASSOIFFÉ…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ÇA FAIT COMBIEN",
+    "DE BAINS ?"
+   ],
+   "nom": "1 KG DE BŒUF",
+   "texte": "≈ 100 BAINS PLEINS"
+  }
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "13 litres d'eau pour une seule tomate ?",
+  "description": "L'eau cachée qu'il faut pour fabriquer ce qu'on consomme, surtout pour faire pousser les plantes (eau de pluie comprise) : ≈ 13 L pour une tomate de 70 g (180 L par kg), 40 L pour une tranche de pain, 250 L pour un verre de lait de 250 mL (Water Footprint Network), ≈ 125 L pour une pomme et 1 700 L pour une tablette de chocolat de 100 g (Water Footprint Network, repris par The Guardian), ≈ 140 L pour une tasse de café (Forum économique mondial), ≈ 2 700 L pour un t-shirt en coton (WWF), ≈ 7 500 L pour un jean (ONU) et ≈ 15 000 L pour 1 kg de bœuf (15 415 L, Water Footprint Network). Ce sont des moyennes mondiales (estimations) qui varient beaucoup selon le pays et la méthode ; ≈ 100 bains en comptant 150 L par bain (un bain demande 150 à 200 L selon Que Choisir). Lequel t'a le plus surpris ?",
+  "hashtags": [
+   "#eau",
+   "#planete",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "id": "oeufs-geants",
+ "scene": "eclosion",
+ "fond": [
+  "#8ecae6",
+  "#9bbbe3",
+  "#b0addb",
+  "#c9a3cc",
+  "#e0a7b4",
+  "#efb89a"
+ ],
+ "objets": [
+  {
+   "nom": "LE COLIBRI VERVEINE",
+   "fig": "colibri",
+   "h": 1.0,
+   "aff": {
+    "n": 0.4,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "precis": "LE PLUS PETIT ŒUF DU MONDE",
+   "titre": [
+    "UN ŒUF DE 10 KG ?",
+    "ÇA A EXISTÉ !"
+   ]
+  },
+  {
+   "nom": "LE MOINEAU",
+   "fig": "moineau",
+   "h": 2.2,
+   "aff": {
+    "n": 3,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "dt": 1.7
+  },
+  {
+   "nom": "LA CAILLE",
+   "fig": "caille",
+   "h": 3.2,
+   "aff": {
+    "n": 10,
+    "de": 3,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "dt": 1.8
+  },
+  {
+   "nom": "LA POULE",
+   "fig": "poule",
+   "h": 5.8,
+   "aff": {
+    "n": 60,
+    "de": 10,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "precis": "UN ŒUF DE TAILLE MOYENNE",
+   "dt": 2.0,
+   "titre": [
+    "ET L'ŒUF DE",
+    "TON FRIGO ?"
+   ]
+  },
+  {
+   "nom": "L'OIE",
+   "fig": "oie",
+   "h": 8.5,
+   "aff": {
+    "n": 150,
+    "de": 60,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "dt": 2.9
+  },
+  {
+   "nom": "LE MANCHOT EMPEREUR",
+   "fig": "manchot",
+   "h": 12,
+   "aff": {
+    "n": 450,
+    "de": 150,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "precis": "LE PAPA LE GARDE SUR SES PATTES",
+   "dt": 3.0
+  },
+  {
+   "nom": "L'ÉMEU",
+   "fig": "emeu",
+   "h": 13.5,
+   "aff": {
+    "n": 600,
+    "de": 450,
+    "pre": "≈ ",
+    "suf": " G"
+   },
+   "precis": "SON ŒUF EST VERT FONCÉ",
+   "dt": 3.0,
+   "titre": [
+    "ATTENTION,",
+    "ÇA GROSSIT…"
+   ]
+  },
+  {
+   "nom": "L'AUTRUCHE",
+   "fig": "autruche",
+   "h": 16,
+   "aff": {
+    "n": 1.7,
+    "de": 0.6,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " KG"
+   },
+   "precis": "LE PLUS GROS ŒUF D'AUJOURD'HUI",
+   "dt": 3.2
+  },
+  {
+   "nom": "L'OISEAU-ÉLÉPHANT",
+   "fig": "elephant",
+   "h": 30,
+   "precis": "OISEAU DISPARU DE MADAGASCAR",
+   "dt": 3.8,
+   "titre": [
+    "MAIS AUTREFOIS,",
+    "À MADAGASCAR…"
+   ],
+   "texte": "JUSQU'À 10 KG"
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET EN ŒUFS",
+    "DE POULE ?"
+   ],
+   "nom": "L'OISEAU-ÉLÉPHANT",
+   "texte": "150 À 180 ŒUFS DE POULE"
+  }
+ ],
+ "finPrecis": "DE QUOI FAIRE UNE OMELETTE GÉANTE",
+ "queue": 2.6,
+ "publication": {
+  "titre": "Du plus petit au plus gros œuf : jusqu'à 10 kg !",
+  "description": "Masse des œufs, en ordres de grandeur (estimations : ça varie d'un œuf à l'autre) : colibri verveine ≈ 0,4 g, le plus petit œuf du monde (Guinness World Records : 0,365 et 0,375 g), moineau ≈ 3 g (BTO), caille japonaise ≈ 10 g (eXtension), poule ≈ 60 g (calibre moyen, 53 à 63 g), oie ≈ 150 g selon la race (FAO), manchot empereur ≈ 450 g (Animal Diversity Web), émeu ≈ 600 g (San Diego Zoo), autruche ≈ 1,7 kg, le plus gros œuf actuel (Guinness World Records : 1,65 à 1,78 kg), oiseau-éléphant de Madagascar, disparu, jusqu'à ≈ 10 kg et le volume de 150 à 180 œufs de poule (Guinness World Records, Museums Victoria). Et toi, tu as déjà goûté un œuf de caille ?",
+  "hashtags": [
+   "#oeuf",
+   "#oiseaux",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

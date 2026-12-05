@@ -1,0 +1,171 @@
+{
+ "id": "pousse-record",
+ "scene": "pousse",
+ "legende": "EN 24 HEURES",
+ "fond": [
+  "#4c86c9",
+  "#4c86c9"
+ ],
+ "objets": [
+  {
+   "nom": "L'ONGLE DE PIED",
+   "fig": "pied",
+   "g": 0.053,
+   "rg": "0,05 MM",
+   "aff": {
+    "n": 0.05,
+    "dec": 2,
+    "pre": "≈ ",
+    "suf": " MM",
+    "de": 0.05
+   },
+   "titre": [
+    "IL POUSSE DE 91 CM",
+    "EN UN SEUL JOUR ?"
+   ],
+   "zoom": "× 17 000"
+  },
+  {
+   "nom": "L'ONGLE DE MAIN",
+   "fig": "main",
+   "g": 0.114,
+   "rg": "0,1 MM",
+   "aff": {
+    "n": 0.1,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " MM"
+   },
+   "dt": 1.6,
+   "zoom": "× 8 000"
+  },
+  {
+   "nom": "UN CHEVEU",
+   "fig": "cheveu",
+   "g": 0.42,
+   "rg": "0,4 MM",
+   "aff": {
+    "n": 0.4,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " MM"
+   },
+   "dt": 1.7,
+   "zoom": "× 2 200"
+  },
+  {
+   "nom": "LE CORAIL",
+   "fig": "corail",
+   "g": 0.55,
+   "rg": "0,5 MM",
+   "aff": {
+    "n": 0.5,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " MM"
+   },
+   "dt": 1.8,
+   "zoom": "× 1 700"
+  },
+  {
+   "nom": "LE BOIS DU CERF",
+   "fig": "cerf",
+   "g": 25.4,
+   "rg": "2,5 CM",
+   "aff": {
+    "n": 2.5,
+    "dec": 1,
+    "pre": "≈ ",
+    "suf": " CM"
+   },
+   "dt": 3.2,
+   "titre": [
+    "RECORD CHEZ LES",
+    "MAMMIFÈRES…"
+   ],
+   "zoom": "× 36"
+  },
+  {
+   "nom": "L'ASPERGE",
+   "fig": "asperge",
+   "g": 254,
+   "rg": "25 CM",
+   "aff": {
+    "n": 25,
+    "pre": "≈ ",
+    "suf": " CM"
+   },
+   "dt": 3.2,
+   "titre": [
+    "ET LES PLANTES ?",
+    "ACCROCHE-TOI…"
+   ],
+   "zoom": "× 3,6"
+  },
+  {
+   "nom": "LA LIANE KUDZU",
+   "fig": "kudzu",
+   "g": 305,
+   "rg": "30 CM",
+   "aff": {
+    "n": 30,
+    "pre": "≈ ",
+    "suf": " CM"
+   },
+   "dt": 3.1,
+   "zoom": "× 3,0"
+  },
+  {
+   "nom": "LE KELP GÉANT",
+   "fig": "kelp",
+   "g": 610,
+   "rg": "60 CM",
+   "aff": {
+    "n": 60,
+    "pre": "≈ ",
+    "suf": " CM"
+   },
+   "dt": 3.2,
+   "zoom": "× 1,5"
+  },
+  {
+   "nom": "LE BAMBOU",
+   "fig": "bambou",
+   "g": 910,
+   "rg": "91 CM",
+   "aff": {
+    "n": 91,
+    "suf": " CM"
+   },
+   "dt": 3.8,
+   "titre": [
+    "ET LE CHAMPION",
+    "DU MONDE…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET EN UNE",
+    "SEULE HEURE ?"
+   ],
+   "nom": "LE BAMBOU",
+   "texte": "≈ 3,8 CM"
+  }
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "Il pousse de 91 cm en un seul jour !",
+  "description": "Croissance en 24 h : ongle de pied ≈ 0,05 mm et ongle de main ≈ 0,1 mm (moyennes de 1,62 et 3,47 mm par mois, étude de 2010, PubMed), cheveu ≈ 0,4 mm (moyenne d'environ 1,27 cm par mois), corail corne de cerf jusqu'à ≈ 0,5 mm (10 à 20 cm par an, Florida Fish and Wildlife), bois de cerf jusqu'à 2,5 cm (Guinness World Records, US Fish & Wildlife Service), asperge jusqu'à ≈ 25 cm en conditions idéales (Michigan State University), kudzu jusqu'à ≈ 30 cm (The Nature Conservancy), kelp géant jusqu'à ≈ 60 cm (National Park Service) et certains bambous jusqu'à 91 cm (Guinness World Records). Maximums sauf ongles et cheveux (moyennes) : ce sont des estimations qui varient selon l'espèce et la saison. Tu connais une plante qui pousse encore plus vite ?",
+  "hashtags": [
+   "#nature",
+   "#plantes",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

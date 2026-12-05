@@ -1,0 +1,117 @@
+{
+ "id": "sommeil-animaux",
+ "scene": "nuit",
+ "legende": "HEURES DE SOMMEIL SUR 24 H",
+ "finRetour": true,
+ "fond": [
+  "#5a6fae",
+  "#4e60a0",
+  "#425291",
+  "#374581",
+  "#2d3870",
+  "#242c5e"
+ ],
+ "objets": [
+  {
+   "nom": "L'ÉLÉPHANT",
+   "fig": "elephant",
+   "h": 2,
+   "aff": {
+    "n": 2
+   },
+   "titre": [
+    "QUI DORT 22 H",
+    "PAR JOUR ?"
+   ]
+  },
+  {
+   "nom": "LE CHEVAL",
+   "fig": "cheval",
+   "h": 3,
+   "dt": 1.6
+  },
+  {
+   "nom": "LA VACHE",
+   "fig": "vache",
+   "h": 4,
+   "dt": 1.7
+  },
+  {
+   "nom": "TOI",
+   "fig": "humain",
+   "h": 8,
+   "dt": 1.9,
+   "titre": [
+    "ET TOI, TU",
+    "DORS COMBIEN ?"
+   ]
+  },
+  {
+   "nom": "LE CHIEN",
+   "fig": "chien",
+   "h": 10.6,
+   "texte": "≈ 11 H",
+   "dt": 3.0
+  },
+  {
+   "nom": "LE CHAT",
+   "fig": "chat",
+   "h": 14,
+   "texte": "12 À 16 H",
+   "dt": 3.0
+  },
+  {
+   "nom": "LE TATOU GÉANT",
+   "fig": "tatou",
+   "h": 18,
+   "dt": 3.0,
+   "titre": [
+    "LES CHAMPIONS",
+    "DU DODO…"
+   ]
+  },
+  {
+   "nom": "LA CHAUVE-SOURIS",
+   "fig": "chauvesouris",
+   "h": 20,
+   "dt": 3.1
+  },
+  {
+   "nom": "LE KOALA",
+   "fig": "koala",
+   "h": 22,
+   "aff": {
+    "pre": "JUSQU'À "
+   },
+   "dt": 3.8,
+   "titre": [
+    "ET LE ROI",
+    "DE LA SIESTE…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET LE PLUS",
+    "PETIT DORMEUR ?"
+   ],
+   "nom": "L'ÉLÉPHANT",
+   "texte": "PARFOIS 46 H SANS DORMIR"
+  }
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Qui dort le plus ? Le koala jusqu'à 22 h par jour !",
+  "description": "Heures de sommeil par jour : éléphant d'Afrique sauvage ≈ 2 h, et parfois 46 h d'affilée sans dormir (étude Gravett et al., PLOS ONE 2017), cheval ≈ 3 h, vache ≈ 4 h, adulte ≈ 8 h, chien ≈ 11 h (10,6 h), tatou géant ≈ 18 h et chauve-souris brune ≈ 20 h (données compilées par l'université de Washington), chat 12 à 16 h (PetMD), koala 18 à 22 h (National Geographic). Ce sont des moyennes (estimations) qui varient selon l'âge, l'espèce et le mode de vie. Et toi, tu dors combien ?",
+  "hashtags": [
+   "#animaux",
+   "#sommeil",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}
