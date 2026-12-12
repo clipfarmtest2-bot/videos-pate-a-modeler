@@ -1,0 +1,123 @@
+{
+ "id": "ballons-helium",
+ "scene": "ballons",
+ "legende": "1 BALLON D'HÉLIUM SOULÈVE ≈ 12 G",
+ "finObj": 3,
+ "fond": [
+  "#8fd0ff",
+  "#9cd3fb",
+  "#a9d2f3",
+  "#b7cfea",
+  "#c6cbe0",
+  "#d6c6d4"
+ ],
+ "objets": [
+  {
+   "nom": "UN COLIBRI",
+   "fig": "colibri",
+   "n": 1,
+   "h": 0.09,
+   "texte": "1 SEUL BALLON",
+   "titre": [
+    "830 MILLIONS",
+    "DE BALLONS ?!"
+   ]
+  },
+  {
+   "nom": "1 LITRE D'EAU",
+   "fig": "bouteille",
+   "n": 82,
+   "h": 0.3,
+   "dt": 1.6
+  },
+  {
+   "nom": "UN CHAT (4 KG)",
+   "fig": "chat",
+   "n": 330,
+   "h": 0.35,
+   "dt": 1.7
+  },
+  {
+   "nom": "TOI (75 KG)",
+   "fig": "personne",
+   "n": 6100,
+   "h": 1.75,
+   "dt": 1.9,
+   "titre": [
+    "ET POUR",
+    "T'ENVOLER ?"
+   ]
+  },
+  {
+   "nom": "UNE VOITURE",
+   "fig": "voiture",
+   "n": 160000,
+   "h": 1.5,
+   "w": 4.3,
+   "dt": 3.0
+  },
+  {
+   "nom": "UN ÉLÉPHANT",
+   "fig": "elephant",
+   "n": 490000,
+   "h": 3.3,
+   "dt": 3.0
+  },
+  {
+   "nom": "UN CAMION DE 44 T",
+   "fig": "camion",
+   "n": 3600000,
+   "w": 16.5,
+   "texte": "≈ 3,6 MILLIONS",
+   "dt": 3.1
+  },
+  {
+   "nom": "LA BALEINE BLEUE",
+   "fig": "baleine",
+   "n": 16000000,
+   "w": 25,
+   "texte": "≈ 16 MILLIONS",
+   "dt": 3.2,
+   "titre": [
+    "ÇA COMMENCE",
+    "À FAIRE LOURD…"
+   ]
+  },
+  {
+   "nom": "LA TOUR EIFFEL",
+   "fig": "eiffel",
+   "n": 830000000,
+   "h": 330,
+   "texte": "≈ 830 MILLIONS",
+   "dt": 3.8,
+   "titre": [
+    "ET LE",
+    "MONUMENT…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET TOI, TU",
+    "VOLERAIS ?"
+   ],
+   "nom": "TOI (75 KG)",
+   "texte": "≈ 6 100 BALLONS"
+  }
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Combien de ballons pour soulever la tour Eiffel ?",
+  "description": "Un ballon de baudruche de 28 cm gonflé à l'hélium soulève environ 12 g (Omni Calculator ; ≈ 1 g par litre d'hélium, sans compter le poids du ballon). Il en faut donc 1 pour un colibri d'Hélène (≈ 2 g), ≈ 82 pour 1 litre d'eau, ≈ 330 pour un chat de 4 kg, ≈ 6 100 pour une personne de 75 kg, ≈ 160 000 pour une voiture de ≈ 1,9 t, ≈ 490 000 pour un éléphant de ≈ 6 t, ≈ 3,6 millions pour un camion de 44 t, ≈ 16 millions pour une baleine bleue de 200 t et ≈ 830 millions pour la tour Eiffel (10 100 t). Ce sont des estimations : dans la vraie vie, il en faudrait encore plus. Tu t'accrocherais à combien de ballons ?",
+  "hashtags": [
+   "#ballon",
+   "#physique",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

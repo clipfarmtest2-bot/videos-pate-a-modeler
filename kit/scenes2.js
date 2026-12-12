@@ -1779,3 +1779,66 @@ SCENES.ballons={
   tag('');fleche(0);
  }
 };
+// ================= scène 26 : pompe (une pompe à vélo gonfle chaque fruit ou légume jusqu'à sa taille record ; l'ancien recule, la caméra s'éloigne) =================
+const POM_F={   // cadre 0 0 200 200, posé en bas
+ fraise:`<path d="M100 196C46 170 22 110 34 74C46 42 80 40 100 52C120 40 154 42 166 74C178 110 154 170 100 196Z" fill="#e0303a"/>${[[70,80],[100,74],[130,80],[58,110],[86,108],[114,108],[142,110],[74,140],[100,138],[126,140],[90,166],[110,166]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="6" fill="#ffe08a"/>`).join('')}<path d="M100 58L70 40l18-4-22-18 30 8 4-24 8 24 30-8-22 18 18 4z" fill="#3f9a58"/><ellipse cx="66" cy="96" rx="10" ry="18" fill="#ff7a7a" opacity=".5" transform="rotate(20 66 96)"/>`,
+ patate:`<path d="M30 150C20 110 50 70 100 66C150 62 186 96 180 140C176 180 130 198 96 196C58 194 36 178 30 150Z" fill="#c9995c"/>${[[70,110],[120,96],[150,140],[96,160],[60,160]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#8a6234"/>`).join('')}<ellipse cx="74" cy="92" rx="22" ry="9" fill="#e2bb84" opacity=".7" transform="rotate(-20 74 92)"/>`,
+ citron:`<path d="M14 130Q14 70 100 62Q186 70 186 130Q186 194 100 196Q14 194 14 130Z" fill="#ffd23d"/><path d="M6 130l14-10v20zM194 130l-14-10v20z" fill="#ffc21a"/><path d="M100 64q20-30 54-26q-14 30-54 26z" fill="#4fb56c"/><ellipse cx="66" cy="100" rx="26" ry="10" fill="#fff3a0" opacity=".7" transform="rotate(-15 66 100)"/>${[[60,140],[100,120],[140,150],[120,174],[80,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#e6b400"/>`).join('')}`,
+ tomate:`<path d="M100 196C40 196 12 160 14 124C16 84 52 62 100 62C148 62 184 84 186 124C188 160 160 196 100 196Z" fill="#e0453a"/><path d="M72 66Q80 120 76 196M128 66Q120 120 124 196" stroke="#c4362c" stroke-width="5" fill="none"/><path d="M100 70l-34-6 22-10-14-20 26 12 0-24 10 24 24-12-12 20 24 10-34 6z" fill="#3f9a58"/><rect x="96" y="30" width="8" height="18" rx="4" fill="#3f9a58"/><ellipse cx="56" cy="104" rx="20" ry="10" fill="#ff8a7a" opacity=".6" transform="rotate(-25 56 104)"/>`,
+ betterave:`<path d="M100 196q-6-30 0-40" stroke="#7a1f4a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M100 170C50 170 34 136 38 110C42 82 70 68 100 68C130 68 158 82 162 110C166 136 150 170 100 170Z" fill="#8a2556"/><path d="M90 72Q60 30 40 10Q80 16 98 66M104 70Q110 20 140 4Q148 40 108 72M112 74Q150 40 180 40Q166 72 116 78" fill="#4fb56c"/><path d="M90 72Q74 40 60 22M104 70Q114 34 132 14M112 74Q140 52 166 46" stroke="#b03070" stroke-width="4" fill="none"/><ellipse cx="68" cy="102" rx="16" ry="8" fill="#c0508a" opacity=".6" transform="rotate(-25 68 102)"/>`,
+ choufleur:`<path d="M10 150Q20 90 60 120Q50 60 100 96Q150 60 140 120Q180 90 190 150Q170 196 100 196Q30 196 10 150Z" fill="#5fa84a"/>${[[60,122,26],[100,108,30],[140,122,26],[80,140,26],[120,140,26],[100,150,22],[56,150,18],[144,150,18]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6efdc"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.35}" fill="#fffaf0"/>`).join('')}`,
+ courge:`<path d="M10 150Q10 104 60 100H150Q194 104 194 150Q194 196 150 196H60Q10 196 10 150Z" fill="#a9cf6a"/>${[0,1,2,3].map(j=>`<path d="M24 ${118+j*20}Q100 ${110+j*20} 182 ${118+j*20}" stroke="#4f8a3a" stroke-width="7" fill="none"/>`).join('')}<path d="M192 146l8-10v24z" fill="#8a6234"/><ellipse cx="60" cy="118" rx="30" ry="7" fill="#9fd07a" opacity=".6"/>`,
+ pasteque:`<path d="M100 196C40 196 8 168 8 130C8 92 44 66 100 66C156 66 192 92 192 130C192 168 160 196 100 196Z" fill="#3f8a3a"/>${[0,1,2,3,4].map(j=>{const x=30+j*35;return `<path d="M${x} 74Q${x-14} 130 ${x} 192" stroke="#255e28" stroke-width="10" fill="none"/>`;}).join('')}<ellipse cx="60" cy="100" rx="26" ry="10" fill="#7fc070" opacity=".5" transform="rotate(-20 60 100)"/>`,
+ citrouille:`<rect x="92" y="34" width="16" height="34" rx="6" fill="#6b8a3a" transform="rotate(10 100 50)"/><path d="M100 196C30 196 4 166 6 130C8 90 40 66 100 66C160 66 192 90 194 130C196 166 170 196 100 196Z" fill="#ff8a1e"/><path d="M100 70C70 72 58 120 66 196M100 70C130 72 142 120 134 196M60 76C30 90 24 150 40 190M140 76C170 90 176 150 160 190" stroke="#d96a0e" stroke-width="7" fill="none"/><ellipse cx="54" cy="104" rx="16" ry="8" fill="#ffb060" opacity=".7" transform="rotate(-30 54 104)"/>`,
+};
+const POM_POMPE=`<rect x="10" y="282" width="100" height="16" rx="8" fill="#3b3550"/><rect x="40" y="110" width="40" height="176" rx="12" fill="#2f80da"/><rect x="46" y="120" width="10" height="150" rx="5" fill="#7fb6ff"/><circle cx="60" cy="210" r="22" fill="#fff6e3"/><circle cx="60" cy="210" r="16" fill="#ffffff"/><path class="paig" d="M60 210l0-12" stroke="#e0453a" stroke-width="4" stroke-linecap="round"/><g class="ptige"><rect x="54" y="20" width="12" height="100" rx="4" fill="#b9c0cc"/><rect x="8" y="8" width="104" height="22" rx="11" fill="#e0453a"/></g><rect x="36" y="104" width="48" height="12" rx="5" fill="#23417a"/>`;
+SCENES.pompe={
+ GY:1150,XC:530,DM:580,PX:880,
+ init(){this.A=rythme();this.d=O.map(o=>Math.cbrt(o.kg));this.S=this.d.map(d=>this.DM/d);
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.45*a:0,{cs:i?t0+.45*a:-9,dur:.85*a,...(o.aff||{})});
+   if(i){SONS.push({t:t0,s:'whoosh',d:.35*a/V,fc:600,g:.3},{t:t0+.4*a,s:'plop',big:.1+.5*i/N,g:.45},{t:t0+1.32*a,s:'pip',g:.22},{t:t0+1.35*a,s:'note',k:i,g:.25});
+    for(let j=0;j<4;j++)SONS.push({t:t0+(.45+.2*j+.1)*a,s:'whoosh',d:.12*a/V,fc:2200,g:.28},{t:t0+(.45+.2*j+.18)*a,s:'toc',f:520,g:.18});}
+   else SONS.push({t:.02,s:'plop',big:.1,g:.5},{t:.6,s:'note',k:0,g:.25});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'pip',g:.2});
+  SONS.push({t:TR+.05,s:'whoosh',d:.5/V,fc:1800,g:.3},{t:TR+.55,s:'plop',big:.1,g:.4});},
+ etat(t){   // s : px par unité ; cur : fruit au centre, f : gonflage (0,4 → 1) ; prev : fruit qui recule ; ps : position (0 centre → 1 à gauche) ; st : phase de pompage
+  const fin=FT.length&&t>=FT[0];
+  if(RB){const q=eio(cl((RP-.05)/.4)),c=cl((RP-.25)/.42);return {s:llog(this.S[N-1],this.S[0],q),prev:N-1,ps:0,pup:q,cur:0,f:1,dy:c<1?-(1-c*c)*850:0,sq:RP>=.7?(RP-.7)*RW:null,st:0};}
+  if(fin)return {s:this.S[N-1],cur:N-1,f:1,prev:-1,st:0};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {s:this.S[0],cur:0,f:1,prev:-1,sq:t,st:0};
+  const z=eio(cl(v/(.35*a))),d=cl((v-.25*a)/(.15*a)),p=(v-.45*a)/(.2*a);
+  let f=0;if(p>0){const j=Math.min(4,Math.floor(p)),u=p-j;f=j>=4?1:(j+eio(cl((u-.4)/.5)))/4;}
+  return {s:llog(this.S[k-1],this.S[k],z),cur:k,f,prev:k-1,ps:z,dy:v<.4*a?-(1-d*d)*1500:0,sq:v-.4*a,st:p>0&&p<4?p%1:0,fv:v-1.25*a};},
+ build(L){let h=`<div class="clay" style="left:-40px;top:${this.GY-6}px;width:1160px;height:900px;border-radius:40px;background:#8a6a44"></div><div class="clay" style="left:-40px;top:${this.GY-14}px;width:1160px;height:40px;border-radius:20px;background:#6fae58"></div>`;
+  h+=`<svg id="ptu" width="1080" height="1920" style="position:absolute;left:0;top:0"><path id="ptp" fill="none" stroke="#3b3550" stroke-width="14" stroke-linecap="round"/><path id="ptp2" fill="none" stroke="#5a5470" stroke-width="5" stroke-linecap="round"/></svg>`;
+  O.forEach((o,i)=>h+=`<div id="pf${i}" class="clay" style="display:none">${svgf('0 0 200 200',POM_F[o.fig])}</div>`);
+  h+=`<div id="ppo" class="clay" style="left:${this.PX}px;top:${this.GY-300}px;width:120px;height:300px">${svgf('0 0 120 300',POM_POMPE)}</div>`;
+  h+=legendeDiv('plg2',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  Object.assign(this,{f:O.map((_,i)=>g('pf'+i)),po:g('ppo'),tu:g('ptp'),tu2:g('ptp2')});this.tg=this.po.querySelector('.ptige');this.ai=this.po.querySelector('.paig');g('plg2').textContent=D.legende||'';},
+ draw(t,bi){
+  const e=this.etat(t),s=e.s,GY=this.GY,XC=this.XC;
+  this.f.forEach(x=>x.style.display='none');
+  const put=(i,x,w,dy,sx,sy,op)=>{const el=this.f[i];el.style.display='block';el.style.width=el.style.height=w+'px';el.style.opacity=op??1;el.style.transformOrigin='50% 100%';
+   el.style.transform=`translate(${x-w/2+jit(bi,i*7+1,1.2)}px,${GY-w+(dy||0)+jit(bi,i*7+2,1.2)}px) rotate(${jit(bi,i*7+3,.5)}deg) scale(${sx},${sy})`;};
+  const wc=this.d[e.cur]*s*(.4+.6*e.f);
+  if(e.prev>=0){const wp=this.d[e.prev]*(e.pup!=null?this.S[e.prev]:s);
+   if(e.pup!=null){const q=e.pup;put(e.prev,XC+900*q*q,wp,0,1,1);}
+   else{const xl=XC-this.d[e.cur]*s/2-wp/2-30;put(e.prev,lerp(XC,xl,e.ps),wp,0,1,1);}}
+  // le fruit qu'on gonfle : petit rebond à chaque coup de pompe
+  let [sx,sy]=e.sq!=null&&e.sq>=0&&e.f==0?ecrase(e.sq):[1,1];
+  if(e.fv!=null&&e.fv>=0)[sx,sy]=ecrase(e.fv*.8);
+  const pf=e.st>.4&&e.st<.9?.04*Math.sin(Math.PI*(e.st-.4)/.5):0;
+  put(e.cur,XC,wc,e.dy,sx*(1+pf),sy*(1+pf));
+  // pompe : la poignée descend à chaque coup ; l'aiguille suit le gonflage
+  const u=e.st,hy=u<.4?-60*eio(u/.4):-60*(1-eio((u-.4)/.5));this.tg.setAttribute('transform',`translate(0 ${(60+hy).toFixed(1)})`);
+  this.ai.setAttribute('transform',`rotate(${(-60+120*e.f).toFixed(1)} 60 210)`);
+  this.po.style.transform=`translate(${jit(bi,950,1)}px,${jit(bi,951,1)}px)`;
+  // tuyau : de la pompe jusqu'au flanc du fruit
+  const hx=XC+wc*.42,hyy=GY-wc*.38+(e.dy||0),x0=this.PX+20,y0=GY-12;
+  const dd=`M${x0} ${y0}C${x0-60} ${y0+10} ${hx+40} ${hyy+60} ${hx.toFixed(1)} ${hyy.toFixed(1)}`;
+  this.tu.setAttribute('d',e.dy?'':dd);this.tu2.setAttribute('d',e.dy?'':dd);
+  tag('');fleche(0);
+ }
+};

@@ -149,6 +149,12 @@
    "heure": "18:00",
    "id": "saut-planetes",
    "titre": "Jusqu'où tu sauterais sur chaque planète ?"
+  },
+  {
+   "date": "2026-12-16",
+   "heure": "18:00",
+   "id": "ballons-helium",
+   "titre": "Combien de ballons pour soulever la tour Eiffel ?"
   }
  ],
  "sujets_traites": [
@@ -181,7 +187,8 @@
   "masse des œufs d'oiseaux (colibri verveine ≈ 0,4 g → oiseau-éléphant jusqu'à 10 kg, fin : 150 à 180 œufs de poule en volume)",
   "heures de sommeil par jour des animaux (éléphant ≈ 2 h → koala jusqu'à 22 h, fin : l'éléphant parfois 46 h sans dormir)",
   "durée de gestation (souris ≈ 20 jours → éléphant ≈ 22 mois, 1 wagon = 1 mois, fin : salamandre noire 2 à 4 ans)",
-  "hauteur d'un saut de 50 cm sur chaque astre (Soleil ≈ 1,8 cm → Cérès ≈ 17 m, fin : sur la comète 67P on ne retombe pas)"
+  "hauteur d'un saut de 50 cm sur chaque astre (Soleil ≈ 1,8 cm → Cérès ≈ 17 m, fin : sur la comète 67P on ne retombe pas)",
+  "ballons d'hélium pour soulever des objets (≈ 12 g par ballon : colibri 1 ballon → tour Eiffel ≈ 830 millions, fin : toi ≈ 6 100 ballons)"
  ],
  "scenes_utilisees": [
   "barres v (piles de pièces) — argent",
@@ -213,7 +220,8 @@
   "eclosion (chaque œuf tombe dans un nid, vacille, se fend et un oisillon sort la tête ; les œufs éclos se rangent à gauche et rapetissent avec le dézoom) — œufs",
   "nuit (roue du jour 24 h dont le secteur nuit s'ouvre en éventail, chaque animal tombe dans son lit, terrier, branche ou arbre, des Z montent) — sommeil",
   "train (1 wagon = 1 mois : le train sort du tunnel, 1 rangée = 1 an, l'animal voyage sur la locomotive) — gestation",
-  "saut (un astronaute saute sur chaque astre, le sol change sous ses pieds, toise graduée, la caméra le suit vers le haut) — saut sur les planètes"
+  "saut (un astronaute saute sur chaque astre, le sol change sous ses pieds, toise graduée, la caméra le suit vers le haut) — saut sur les planètes",
+  "ballons (une grappe de ballons gonfle au-dessus de chaque objet jusqu'à l'envol, grappe et objet à la même échelle) — ballons d'hélium"
  ],
  "idees_en_reserve": []
 }
