@@ -1,0 +1,28 @@
+{
+ "id": "toupie-planetes",
+ "scene": "toupie",
+ "legende": "UN TOUR SUR ELLE-MÊME (TAILLES PAS À L'ÉCHELLE)",
+ "fond": ["#1d1a46", "#201f52", "#22255c", "#232a63", "#22255c", "#1d1a46"],
+ "objets": [
+  {"nom": "VÉNUS", "fig": "venus", "h": 5832.5, "envers": 1, "texte": "243 JOURS !", "titre": ["UN SEUL TOUR", "EN 243 JOURS ?!"]},
+  {"nom": "JUPITER", "fig": "jupiter", "h": 9.9, "texte": "9,9 H", "dt": 1.5, "titre": ["DEVINE QUI EST", "LA PLUS LENTE…"]},
+  {"nom": "SATURNE", "fig": "saturne", "h": 10.7, "texte": "10,7 H", "dt": 1.6},
+  {"nom": "NEPTUNE", "fig": "neptune", "h": 16.1, "texte": "16,1 H", "dt": 1.8},
+  {"nom": "URANUS", "fig": "uranus", "h": 17.2, "envers": 1, "texte": "17,2 H (À L'ENVERS)", "dt": 2.6},
+  {"nom": "LA TERRE", "fig": "terre", "h": 23.9, "texte": "≈ 24 H", "dt": 2.6, "titre": ["ET CHEZ NOUS,", "UNE JOURNÉE…"]},
+  {"nom": "MARS", "fig": "mars", "h": 24.6, "texte": "24,6 H", "dt": 2.6},
+  {"nom": "PLUTON", "fig": "pluton", "h": 153.3, "envers": 1, "texte": "6,4 JOURS", "dt": 2.7},
+  {"nom": "LA LUNE", "fig": "lune", "h": 655.7, "texte": "27,3 JOURS", "dt": 2.8, "titre": ["ÇA RALENTIT", "SÉRIEUSEMENT…"]},
+  {"nom": "MERCURE", "fig": "mercure", "h": 1407.6, "texte": "58,6 JOURS", "dt": 2.9},
+  {"nom": "VÉNUS", "fig": "venus", "h": 5832.5, "envers": 1, "texte": "243 JOURS, À L'ENVERS", "dt": 3.8, "titre": ["LA PLUS LENTE :", "VÉNUS !"]}
+ ],
+ "fin": [
+  {"dt": 4.4, "titre": ["DEVINÉ ? ÉCRIS-LE", "EN COMMENTAIRE !"], "nom": "VÉNUS", "texte": "1 TOUR > 1 ANNÉE (225 J)"}
+ ],
+ "queue": 2.4,
+ "publication": {
+  "titre": "Un seul tour sur elle-même en 243 jours ?! Devine qui",
+  "description": "Durée d'un tour sur soi-même (période de rotation, fiche planétaire de la NASA) : Jupiter 9,9 h, Saturne 10,7 h, Neptune 16,1 h, Uranus 17,2 h (à l'envers), Terre 23,9 h, Mars 24,6 h, Pluton 6,4 jours (à l'envers), Lune 27,3 jours, Mercure 58,6 jours et Vénus 243 jours, à l'envers ! Son année ne dure que 225 jours : un tour sur elle-même dure plus longtemps qu'un tour du Soleil. Les toupies ne sont pas à l'échelle et leur vitesse est ralentie pour qu'on la voie. Tu avais deviné ?",
+  "hashtags": ["#espace", "#planetes", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

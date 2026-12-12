@@ -1911,3 +1911,186 @@ SCENES.ruban={
   tag('');fleche(0);
  }
 };
+// ================= scène 28 : toupie (chaque astre tourne comme une toupie, à sa vraie cadence relative ; l'ancienne vacille et tombe) =================
+// texture qui défile : bande de 300 unités répétée deux fois, vue à travers un disque de 100 unités
+const TOU_P={
+ jupiter:{b:'#e3bd8e',k:'bd',c:['#b9774a','#f3e0c3'],sp:'#c8553a'},
+ saturne:{b:'#ead6a6',k:'bd',c:['#cfb27a','#f5e9c8'],an:1},
+ neptune:{b:'#3a5ee0',k:'bd',c:['#2743ad','#7693f5'],sp:'#1f3790'},
+ uranus:{b:'#9fe3e6',k:'bd',c:['#86d3d8','#c4f1f2']},
+ terre:{b:'#2f80da',k:'te',c:['#4fb56c','#2f9f5e']},
+ mars:{b:'#dd6238',k:'cr',c:['#a8421f','#f39062']},
+ pluton:{b:'#d9c3a0',k:'cr',c:['#b49a76','#f6efe2'],co:1},
+ lune:{b:'#b9bcc4',k:'cr',c:['#8f939c','#dcdee3']},
+ mercure:{b:'#a09a94',k:'cr',c:['#7d7771','#c4beb8']},
+ venus:{b:'#f0c06a',k:'nu',c:['#e0a24a','#fbe0a6']},
+};
+function touTex(k,s0){const P=TOU_P[k],c=P.c;let f=`<rect x="0" y="-10" width="300" height="120" fill="${P.b}"/>`;
+ if(P.k=='bd'){for(let j=0;j<8;j++)f+=`<rect x="0" y="${6+j*12+rnd(j,s0)*4}" width="300" height="${4+rnd(j,s0+1)*5}" fill="${c[j%2]}"/>`;if(P.sp)f+=`<ellipse cx="200" cy="64" rx="16" ry="8" fill="${P.sp}"/>`;}
+ if(P.k=='cr'||P.k=='te'||P.k=='nu')for(let j=0;j<14;j++){const x=rnd(j,s0+3)*300,y=12+rnd(j,s0+4)*76,r=P.k=='te'?14+rnd(j,s0+5)*14:4+rnd(j,s0+5)*9;
+  f+=P.k=='te'?`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${r.toFixed(0)}" ry="${(r*.7).toFixed(0)}" fill="${c[j%2]}"/>`:P.k=='nu'?`<path d="M${(x-30).toFixed(0)} ${y.toFixed(0)}q15-${(r).toFixed(0)} 30 0t30 0" stroke="${c[j%2]}" stroke-width="5" fill="none" stroke-linecap="round"/>`:`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="${c[0]}"/><circle cx="${(x-r*.25).toFixed(0)}" cy="${(y-r*.25).toFixed(0)}" r="${(r*.6).toFixed(0)}" fill="${mix(c[0],'#000000',.15)}"/>`;}
+ if(P.co)f+=`<path d="M210 52q8-10 16-2q8-8 16 2q-4 12-16 20q-12-8-16-20z" fill="${c[1]}"/>`;
+ if(k=='mars')f+=`<ellipse cx="150" cy="2" rx="300" ry="9" fill="#fff3e6"/>`;
+ if(k=='terre')f+=`<ellipse cx="150" cy="0" rx="300" ry="8" fill="#ffffff"/><ellipse cx="150" cy="100" rx="300" ry="8" fill="#ffffff"/>`;
+ f+=`<path d="M90 50V24" stroke="#3b3550" stroke-width="2.4"/><path d="M90 24l14 5-14 5z" fill="#e0453a"/>`;   // petit drapeau : repère de rotation
+ return f;}
+SCENES.toupie={
+ GY:1150,R:280,XC:540,
+ init(){this.A=rythme();
+  this.P=O.map(o=>{const p=.25*Math.sqrt(o.h/9.9);return LT/Math.max(1,Math.round(LT/p));});   // durée visible d'un tour (s de scène), réglée pour boucler
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.4*a:0,{cs:i?t0+.4*a:-9,dur:.5*a,...(o.aff||{})});
+   if(i)SONS.push({t:t0,s:'whoosh',d:.35*a/V,fc:500,g:.3},{t:t0+.15*a,s:'toc',f:300,g:.25},{t:t0+.4*a,s:'plop',big:.2,g:.45},{t:t0+.45*a,s:'zip',d:.5*a/V,f:Math.max(180,900-60*i),g:.18},{t:t0+.9*a,s:'note',k:i,g:.24});
+   else SONS.push({t:.3,s:'note',k:0,g:.22});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'pip',g:.2});
+  for(let i=0;i<N;i++){const a=i?T[i]:0,b=i<N-1?T[i+1]:TR;if(this.P[i]<.6)for(let tt=a+.6;tt<b-.2;tt+=.45)SONS.push({t:tt,s:'whoosh',d:.4/V,fc:2600,g:.05});}
+ },
+ etat(t){const fin=FT.length&&t>=FT[0];
+  if(RB||fin)return {cur:N-1,prev:-1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {cur:0,prev:-1};
+  const d=cl((v-.2*a)/(.2*a));return {cur:k,prev:k-1,fq:eio(cl(v/(.4*a))),dy:v<.4*a?-(1-d*d)*1500:0,sq:v-.4*a};},
+ build(L){const R=this.R;let h=`<div class="clay" style="left:-40px;top:${this.GY-10}px;width:1160px;height:900px;border-radius:40px;background:#a8744a"></div><div class="clay" style="left:-40px;top:${this.GY-10}px;width:1160px;height:26px;border-radius:13px;background:#c98a4b"></div>`;
+  for(let j=0;j<16;j++){const r=4+rnd(j,71)*8;h+=`<div class="star" style="width:${r}px;height:${r}px;transform:translate(${30+rnd(j,72)*1020}px,${470+rnd(j,73)*560}px)"></div>`;}
+  O.forEach((o,i)=>{const P=TOU_P[o.fig];
+   h+=`<div id="tq${i}" class="clay" style="display:none;width:${2*R}px;height:${2*R+120}px;filter:url(#f-clay) drop-shadow(10px 18px 12px rgba(8,8,40,.5))"><svg viewBox="-20 -24 140 152" width="${2*R+56}" height="${2*R+120}" style="overflow:visible;display:block;margin-left:-28px"><defs><clipPath id="tqc${i}"><circle cx="50" cy="50" r="50"/></clipPath><radialGradient id="tqh${i}" cx="33%" cy="27%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>`+
+    `<path d="M44 96L50 124L56 96Z" fill="#8a5a33"/><rect x="46" y="-22" width="8" height="26" rx="4" fill="#8a5a33"/><circle cx="50" cy="-22" r="6" fill="#e0453a"/>`+
+    (P.an?`<ellipse cx="50" cy="50" rx="78" ry="16" fill="none" stroke="#d9c08a" stroke-width="9"/>`:'')+
+    `<circle cx="50" cy="50" r="50" fill="${P.b}"/><g clip-path="url(#tqc${i})"><g class="tqt">${touTex(o.fig,o.fig.length*7)}<g transform="translate(300 0)">${touTex(o.fig,o.fig.length*7)}</g></g></g><circle cx="50" cy="50" r="50" fill="url(#tqh${i})"/>`+
+    (P.an?`<path d="M-28 50A78 16 0 0 0 128 50" fill="none" stroke="#e8d3a0" stroke-width="9"/>`:'')+`</svg></div>`;});
+  for(let j=0;j<4;j++)h+=`<div class="tqv" style="width:80px;height:12px;border-radius:6px;background:#fff6e3;opacity:.7"></div>`;
+  h+=legendeDiv('tqlg',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  Object.assign(this,{q:O.map((_,i)=>g('tq'+i)),tx:O.map((_,i)=>g('tq'+i).querySelector('.tqt')),vl:[...L.querySelectorAll('.tqv')]});g('tqlg').textContent=D.legende||'';},
+ draw(t,bi){
+  const e=this.etat(t),R=this.R,GY=this.GY,XC=this.XC;
+  this.q.forEach(x=>x.style.display='none');
+  const put=(i,x,dy,rot,sx,sy)=>{const el=this.q[i],P=this.P[i],sens=O[i].envers?-1:1,ph=((t/P)%1+1)%1;
+   this.tx[i].setAttribute('transform',`translate(${(-sens*ph*300+(sens<0?0:0)).toFixed(2)} 0)${sens<0?'':''}`);
+   if(sens<0)this.tx[i].setAttribute('transform',`translate(${(-300+ph*300).toFixed(2)} 0)`);
+   el.style.display='block';el.style.transformOrigin=`50% ${(124+24)/152*100}%`;
+   const wob=2.2*Math.sin(2*Math.PI*t/(LT/Math.max(1,Math.round(LT/1.3)))+O[i].fig.length);
+   el.style.transform=`translate(${x-R+jit(bi,i*7+1,1)}px,${GY-(2*R+120)+12+dy+jit(bi,i*7+2,1)}px) rotate(${(rot+wob).toFixed(2)}deg) scale(${sx||1},${sy||1})`;};
+  if(e.prev>=0){const q=e.fq;put(e.prev,XC+700*q*q,0,75*eio(cl(q*1.6)));}
+  const [sx,sy]=e.sq!=null&&e.sq>=0?ecrase(e.sq):[1,1];
+  put(e.cur,XC,e.dy||0,0,sx,sy);
+  // traits de vitesse pour les toupies rapides
+  const P=this.P[e.cur],fast=P<.7&&!e.dy;
+  this.vl.forEach((v,j)=>{if(!fast){v.style.display='none';return;}const ph=((t/.4+j/4)%1+1)%1;v.style.display='block';v.style.opacity=.7*(1-ph);
+   v.style.transform=`translate(${XC+(j%2?R+30:-R-110)+(j%2?1:-1)*ph*40}px,${GY-R-160+j*60}px)`;});
+  tag('');fleche(0);
+ }
+};
+// ================= scène 29 : marathon (l'histoire de l'univers = 42,195 km ; le coureur reste au même endroit de l'écran, la route défile et la caméra zoome vers l'arrivée) =================
+const MAR_F={   // icônes des repères, cadre 0 0 200 200
+ bigbang:`${[...Array(12)].map((_,j)=>{const a=j*Math.PI/6;return `<path d="M${(100+30*Math.cos(a)).toFixed(0)} ${(100+30*Math.sin(a)).toFixed(0)}L${(100+(j%2?70:92)*Math.cos(a)).toFixed(0)} ${(100+(j%2?70:92)*Math.sin(a)).toFixed(0)}" stroke="${j%2?'#ff7a1f':'#ffd23d'}" stroke-width="14" stroke-linecap="round"/>`;}).join('')}<circle cx="100" cy="100" r="40" fill="#fff3c9"/>`,
+ terre:svgObj({look:'terre'},81).replace('<svg viewBox="0 0 100 100" width="100%" height="100%"','<svg x="20" y="20" width="160" height="160" viewBox="0 0 100 100"'),
+ cellule:`<ellipse cx="100" cy="110" rx="80" ry="62" fill="#9bd14a"/><ellipse cx="86" cy="100" rx="26" ry="22" fill="#5f9e2e"/><circle cx="140" cy="130" r="9" fill="#c4ec86"/><circle cx="60" cy="140" r="7" fill="#c4ec86"/><ellipse cx="70" cy="70" rx="22" ry="8" fill="#dff7b0" opacity=".7"/>`,
+ dino:`<path d="M20 120q-10-30 30-30h70q20-50 50-50q24 0 20 24q-4 16-30 16l-14 34q-6 26-40 26H60z" fill="#4fb56c"/><rect x="62" y="140" width="22" height="50" rx="9" fill="#3f9a58"/><rect x="104" y="140" width="22" height="50" rx="9" fill="#3f9a58"/><circle cx="172" cy="56" r="6" fill="${NOIR}"/><path d="M70 94l10-20 10 20zM96 94l10-22 10 22z" fill="#ffd23d"/>`,
+ meteore:`<path d="M40 40L120 110" stroke="#ff9a3d" stroke-width="30" stroke-linecap="round" opacity=".7"/><path d="M20 70L110 130" stroke="#ffd23d" stroke-width="16" stroke-linecap="round" opacity=".7"/><circle cx="135" cy="135" r="45" fill="#7a6a5e"/><circle cx="120" cy="124" r="12" fill="#5e5048"/><circle cx="150" cy="150" r="8" fill="#5e5048"/>`,
+ humain:`<rect x="78" y="130" width="16" height="60" rx="7" fill="#c98a4b"/><rect x="106" y="130" width="16" height="60" rx="7" fill="#c98a4b"/><path d="M68 70h64l8 70H60z" fill="#a8744a"/><path d="M60 100l-20 30M140 100l20 30" stroke="#f2c29b" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="46" r="28" fill="#f2c29b"/><path d="M70 40q0-34 30-32q32 0 30 34q-14-14-30-12q-16-2-30 10z" fill="#5a3a22"/><circle cx="92" cy="50" r="3.5" fill="${NOIR}"/><circle cx="110" cy="50" r="3.5" fill="${NOIR}"/>`,
+ pyramide:`<path d="M10 190L100 40l90 150z" fill="#e2c57f"/><path d="M100 40l90 150h-70z" fill="#cfae63"/><g stroke="#c4a058" stroke-width="4">${[80,110,140,170].map(y=>`<path d="M${100-(y-40)*.6} ${y}H${100+(y-40)*.6}"/>`).join('')}</g>`,
+ toi:`<rect x="80" y="128" width="16" height="62" rx="7" fill="#3b3550"/><rect x="104" y="128" width="16" height="62" rx="7" fill="#3b3550"/><rect x="72" y="70" width="56" height="70" rx="20" fill="#e0453a"/><path d="M74 86l-24-30M126 86l24-30" stroke="#f2c29b" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="44" r="27" fill="#f2c29b"/><path d="M73 40q2-30 28-28q26 2 26 30q-12-10-26-10q-14 0-28 8z" fill="#2b2f3a"/><circle cx="91" cy="48" r="3.5" fill="${NOIR}"/><circle cx="109" cy="48" r="3.5" fill="${NOIR}"/><path d="M92 58q8 7 16 0" stroke="#c0705a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+};
+const MAR_COUREUR=(p)=>`<g transform="translate(0 ${p?-4:0})"><path d="M48 104L${p?30:62} 150L${p?16:60} 160" stroke="#3b3550" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 104L${p?72:40} 146L${p?86:30} 140" stroke="#2b2f3a" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="52" width="40" height="58" rx="16" fill="#2f80da" transform="rotate(10 54 80)"/><rect x="42" y="66" width="22" height="14" rx="3" fill="#fff6e3" transform="rotate(10 54 80)"/><path d="M56 62L${p?80:36} ${p?84:90}M50 62L${p?30:76} ${p?88:82}" stroke="#f2c29b" stroke-width="10" stroke-linecap="round"/><circle cx="64" cy="34" r="20" fill="#f2c29b"/><path d="M44 30q4-22 24-20q18 2 16 20z" fill="#e0453a"/><circle cx="72" cy="36" r="3" fill="${NOIR}"/></g>`;
+SCENES.marathon={
+ FX:840,RX:250,RY:1070,MX:42195,
+ init(){this.A=rythme();this.S=O.map(o=>(this.FX-this.RX)/o.d);
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.55*a:0,{cs:i?t0+.55*a:-9,dur:.5*a,...(o.aff||{})});
+   if(i){SONS.push({t:t0,s:'whoosh',d:.6*a/V,fc:600,g:.32},{t:t0+.55*a,s:'plop',big:.2,g:.4},{t:t0+.62*a,s:'pip',g:.22},{t:t0+.65*a,s:'note',k:i,g:.24});
+    for(let j=0;j<6;j++)SONS.push({t:t0+.05*a+j*.08*a,s:'toc',f:380+(j%2)*60,g:.14});}
+   else SONS.push({t:.3,s:'note',k:0,g:.22});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'pip',g:.2});
+  SONS.push({t:TR+.1,s:'whoosh',d:.7/V,fc:500,g:.3});},
+ etat(t){const fin=FT.length&&t>=FT[0];
+  if(RB){const q=eio(cl((RP-.05)/.7));return {d:llog(O[N-1].d,O[0].d,q),cur:q<.5?N-1:0,mv:q>0&&q<1};}
+  if(fin)return {d:O[N-1].d,cur:N-1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {d:O[0].d,cur:0};
+  const q=eio(cl(v/(.55*a)));return {d:llog(O[k-1].d,O[k].d,q),cur:k,prev:k-1,q,mv:q>0&&q<1};},
+ build(L){let h=`<div class="clay" style="left:-40px;top:${this.RY+60}px;width:1160px;height:900px;border-radius:40px;background:#6fae58"></div><div class="clay" style="left:-40px;top:${this.RY-40}px;width:1160px;height:110px;border-radius:24px;background:#5a5470"></div>`;
+  h+=`<svg id="msv" width="1080" height="1920" style="position:absolute;left:0;top:0"><path id="mdash" stroke="#fff6e3" stroke-width="8" fill="none" stroke-linecap="round"/><path id="mtk" stroke="#fff6e3" stroke-width="5" fill="none"/>`;
+  for(let j=0;j<12;j++)h+=`<text class="mtx" y="${this.RY+122}" font-family="Fredoka" font-weight="700" font-size="34" text-anchor="middle" fill="#fff6e3"></text>`;
+  h+=`</svg>`;
+  O.forEach((o,i)=>h+=`<div id="mk${i}" class="clay" style="display:none;width:290px;height:478px"><svg viewBox="0 0 200 330" width="290" height="478" style="display:block;overflow:visible"><rect x="94" y="190" width="12" height="140" rx="5" fill="#8a5a33"/><g>${MAR_F[o.fig]}</g></svg></div>`);
+  h+=`<div class="clay" style="left:${this.FX-20}px;top:${this.RY-560}px;width:40px;height:600px"><svg viewBox="0 0 40 600" width="40" height="600" style="display:block"><rect x="12" y="0" width="16" height="600" rx="6" fill="#e9e4dc"/></svg></div>`;
+  let dam='';for(let y=0;y<4;y++)for(let x=0;x<16;x++)if((x+y)%2)dam+=`<rect x="${x*20}" y="${y*20}" width="20" height="20" fill="#22222e"/>`;
+  h+=`<div class="clay" style="left:${this.FX-185}px;top:${this.RY-560}px;width:200px;height:160px"><svg viewBox="0 0 170 160" width="200" height="188" style="display:block"><rect x="0" y="0" width="170" height="80" fill="#fff6e3"/><g transform="scale(.53 1)">${dam}</g><rect x="0" y="86" width="170" height="60" rx="10" fill="#e0453a"/><text x="85" y="128" font-family="Fredoka" font-weight="700" font-size="25" text-anchor="middle" fill="#fff6e3">AUJOURD'HUI</text></svg></div>`;
+  h+=`<div id="mcou" class="clay" style="width:200px;height:310px"></div>`;
+  h+=legendeDiv('mlg',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  Object.assign(this,{mk:O.map((_,i)=>g('mk'+i)),dash:g('mdash'),tk:g('mtk'),tx:[...L.querySelectorAll('.mtx')],cou:g('mcou')});
+  this.cp=[0,1].map(p=>svgf('0 0 110 170',MAR_COUREUR(p)));g('mlg').textContent=D.legende||'';},
+ draw(t,bi){
+  const e=this.etat(t),s=(this.FX-this.RX)/e.d,FX=this.FX,RY=this.RY;
+  // marquage au sol : il défile quand le coureur avance (échelle logarithmique)
+  const ph=(Math.log(e.d)*1.7%1+1)%1;let dd='';for(let j=-1;j<9;j++){const x=(j+ph)*140-60;dd+=`M${x.toFixed(1)} ${RY+15}h70`;}this.dash.setAttribute('d',dd);
+  // graduations : distance restante jusqu'à l'arrivée
+  const steps=[];for(let p=-5;p<=4;p++)for(const m of [1,2,5])steps.push(m*Math.pow(10,p));
+  const st=steps.find(x=>x*s>=150)||10000;let d='',j=0;
+  for(let m=0;FX-m*s>-40&&j<this.tx.length;m+=st){const x=FX-m*s;d+=`M${x.toFixed(1)} ${RY+52}v18`;const el=this.tx[j++];el.setAttribute('x',x.toFixed(1));
+   el.textContent=m==0?'0':m>=1000?fr(+(m/1000).toFixed(1))+' KM':m>=1?fr(+m.toFixed(1))+' M':m>=.01?fr(+(m*100).toFixed(1))+' CM':fr(+(m*1000).toFixed(2))+' MM';}
+  for(;j<this.tx.length;j++)this.tx[j].textContent='';this.tk.setAttribute('d',d);
+  // repères : chaque événement planté à sa distance de l'arrivée
+  this.mk.forEach((m,i)=>{const x=FX-O[i].d*s;if(x<-300||O[i].d<e.d*.999||(i==0&&e.cur!=0&&!RB)||(RB&&i!=0&&i!=N-1)){m.style.display='none';return;}
+   m.style.display='block';m.style.transform=`translate(${x-145+jit(bi,i*7+1,1)}px,${RY-470+jit(bi,i*7+2,1)}px) rotate(${jit(bi,i*7+3,.6)}deg)`;});
+  // coureur : toujours au même endroit, il court quand la route défile
+  const run=e.mv,p=run?bi%2:(Math.floor(bi/2)%2);this.cou.innerHTML=this.cp[p];
+  this.cou.style.transform=`translate(${this.RX+40+jit(bi,900,1)}px,${RY-290+(run?-6*Math.abs(Math.sin(t*14)):-4*Math.abs(Math.sin(t*7)))+jit(bi,901,1)}px)`;
+  tag('');fleche(0);
+ }
+};
+// ================= scène 30 : boulier (chaque nombre s'écrit sur un boulier géant : une tige par chiffre, le boulier s'élargit) =================
+const BOU_F={   // icônes, cadre 0 0 100 100
+ dentlait:`<path d="M30 30q20-14 40 0q8 20 0 40q-4 20-10 22q-6-12-10-12q-4 0-10 12q-6-2-10-22q-8-20 0-40z" fill="#fffaf0" transform="translate(10 10) scale(.8)"/>`,
+ dent:`<path d="M24 22q26-16 52 0q10 24 0 46q-4 24-12 26q-6-16-14-16q-8 0-14 16q-8-2-12-26q-10-22 0-46z" fill="#fffaf0"/><ellipse cx="38" cy="32" rx="8" ry="5" fill="#ffffff"/>`,
+ os:`<g transform="rotate(-30 50 50)"><rect x="22" y="42" width="56" height="16" rx="8" fill="#f6efdc"/><circle cx="22" cy="40" r="12" fill="#f6efdc"/><circle cx="22" cy="60" r="12" fill="#f6efdc"/><circle cx="78" cy="40" r="12" fill="#f6efdc"/><circle cx="78" cy="60" r="12" fill="#f6efdc"/></g>`,
+ osbebe:`<g transform="translate(18 18) scale(.64) rotate(-30 50 50)"><rect x="22" y="42" width="56" height="16" rx="8" fill="#f6efdc"/><circle cx="22" cy="40" r="12" fill="#f6efdc"/><circle cx="22" cy="60" r="12" fill="#f6efdc"/><circle cx="78" cy="40" r="12" fill="#f6efdc"/><circle cx="78" cy="60" r="12" fill="#f6efdc"/></g><circle cx="80" cy="22" r="12" fill="#f2c29b"/><path d="M74 20q6-8 12 0" stroke="#c98a4b" stroke-width="3" fill="none"/>`,
+ neurone:`<g stroke="#ff9ad0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M50 50L18 22M50 50L14 58M50 50L36 88M50 50L84 20M50 50l40 40l8-6M90 90l-10 8"/><path d="M18 22l-8-4M18 22l-2-10M14 58l-10 4M36 88l-6 8"/></g><circle cx="50" cy="50" r="15" fill="#ff7ab8"/><circle cx="50" cy="50" r="6" fill="#c0407a"/>`,
+ cellule:`<circle cx="50" cy="50" r="42" fill="#ffb3c0"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e0607a" stroke-width="4"/><circle cx="46" cy="46" r="15" fill="#a0406a"/><ellipse cx="70" cy="68" rx="8" ry="4" fill="#e0607a"/><ellipse cx="28" cy="70" rx="6" ry="3" fill="#e0607a"/>`,
+ bacterie:ZFIG.bacterie.s,atome:ZFIG.atome.s,
+};
+SCENES.boulier={
+ XR:1000,XL:80,Y0:770,Y1:1125,MAXR:28,
+ init(){this.A=rythme();this.D=O.map(o=>{const s=o.chiffres||String(Math.round(o.n));return [...s].reverse().map(Number);});
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.45*a:0,{cs:i?t0+.45*a:-9,dur:.5*a,...(o.aff||{})});
+   if(i){SONS.push({t:t0,s:'whoosh',d:.35*a/V,fc:700,g:.28},{t:t0+.15*a,s:'plop',big:.1,g:.35},{t:t0+.95*a,s:'note',k:i,g:.24});
+    const nb=Math.min(16,4+this.D[i].length);for(let j=0;j<nb;j++)SONS.push({t:t0+(.35+.5*j/nb)*a,s:'toc',f:900+(j%3)*140,g:.2});}
+   else SONS.push({t:.3,s:'note',k:0,g:.22});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'pip',g:.2});},
+ etat(t){const fin=FT.length&&t>=FT[0];
+  if(RB||fin)return {a:N-1,b:N-1,q:1,ic:N-1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {a:0,b:0,q:1,ic:0};
+  return {a:k-1,b:k,q:cl((v-.3*a)/(.6*a)),w:eio(cl(v/(.4*a))),ic:k,iq:cl((v-.1*a)/(.25*a)),v,a2:a};},
+ build(L){let h=`<svg id="bsv" width="1080" height="1920" style="position:absolute;left:0;top:0;filter:url(#f-clay) drop-shadow(6px 12px 8px rgba(8,8,40,.45))"><rect id="bfr" rx="26" fill="none" stroke="#8a5a33" stroke-width="34"/><rect id="bbar" height="16" rx="8" fill="#6e4526"/><g id="brods"></g><g id="bbeads"></g></svg>`;
+  O.forEach((o,i)=>h+=`<div id="bic${i}" class="clay" style="display:none;width:240px;height:240px">${svgf('0 0 100 100',BOU_F[o.fig])}</div>`);
+  h+=`<div id="bnd" class="ln" style="top:1172px;width:1080px;text-align:center;font-size:40px;color:#fff6e3;text-shadow:0 3px 0 rgba(0,0,0,.4)"></div>`;
+  h+=legendeDiv('blg2',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  let r='',bd='';for(let j=0;j<this.MAXR;j++){r+=`<rect class="brd" width="8" rx="4" fill="#d9c7a8"/>`;for(let k=0;k<9;k++)bd+=`<rect class="bbd" rx="10"/>`;}
+  g('brods').innerHTML=r;g('bbeads').innerHTML=bd;
+  Object.assign(this,{fr:g('bfr'),bar:g('bbar'),rd:[...L.querySelectorAll('.brd')],bd:[...L.querySelectorAll('.bbd')],ic:O.map((_,i)=>g('bic'+i)),nd:g('bnd')});g('blg2').textContent=D.legende||'';},
+ draw(t,bi){
+  const e=this.etat(t),Da=this.D[e.a],Db=this.D[e.b],na=Da.length,nb=Db.length,w=e.w??1,n=lerp(na,nb,w),nr=Math.max(na,nb);
+  const sp=Math.min(110,(this.XR-this.XL)/Math.max(3,n)),XR=540+n*sp/2,Y0=this.Y0,Y1=this.Y1,H=Y1-Y0,bh=Math.min(H/12.5,sp*.62),bw=Math.min(sp*.86,90);
+  const left=XR-n*sp;
+  this.fr.setAttribute('x',left-24);this.fr.setAttribute('y',Y0-40);this.fr.setAttribute('width',n*sp+48);this.fr.setAttribute('height',H+80);
+  this.bar.setAttribute('x',left-10);this.bar.setAttribute('width',n*sp+20);this.bar.setAttribute('y',Y0+H*.3-8);
+  this.rd.forEach((r,j)=>{if(j>=Math.ceil(n)){r.setAttribute('height',0);return;}const x=XR-(j+.5)*sp;r.setAttribute('x',x-4);r.setAttribute('y',Y0-20);r.setAttribute('height',H+40);});
+  // perles : le chiffre de chaque tige = nombre de perles poussées vers le haut (au-dessus de la barre)
+  for(let j=0;j<this.MAXR;j++){const x=XR-(j+.5)*sp,da=Da[j]||0,db=Db[j]||0,vis=j<Math.ceil(n)-(n%1&&j>=Math.min(na,nb)?0:0),grp=Math.floor(j/3)%2;
+   const lag=cl((e.q*1.6-(j/Math.max(1,nr))*.6)),dq=eio(lag),col=grp?'#2f80da':'#ffb11f';
+   for(let k=0;k<9;k++){const el=this.bd[j*9+k];if(!vis||j>=Math.ceil(n)){el.setAttribute('width',0);continue;}
+    const upA=k<da,upB=k<db,yu=Y0+k*bh*1.02,yd=Y1-(9-k)*bh*1.02,ya=upA?yu:yd,yb=upB?yu:yd,y=lerp(ya,yb,dq);
+    const on=lerp(upA?1:0,upB?1:0,dq);
+    el.setAttribute('x',(x-bw/2+jit(bi,j*9+k,.6)).toFixed(1));el.setAttribute('y',(y+jit(bi,j*9+k+300,.6)).toFixed(1));el.setAttribute('width',bw.toFixed(1));el.setAttribute('height',(bh*.92).toFixed(1));
+    el.setAttribute('rx',(Math.min(bw,bh)*.45).toFixed(1));el.setAttribute('fill',on>.5?col:'#cfc8bc');}}
+  // icône de l'objet compté
+  this.ic.forEach(x=>x.style.display='none');
+  const ic=this.ic[e.ic],iq=e.iq??1;ic.style.display='block';const [sx,sy]=e.v!=null?ecrase(e.v-.35*e.a2):(t<1?ecrase(t):[1,1]);
+  ic.style.transformOrigin='50% 100%';ic.style.transform=`translate(${540-120+jit(bi,950,1)}px,${470+(1-iq)*(-700)+jit(bi,951,1)}px) scale(${sx},${sy}) rotate(${4*Math.sin(2*Math.PI*t/(LT/Math.max(1,Math.round(LT/1.6))))}deg)`;
+  if(e.v!=null&&e.iq<1&&e.a!=e.b){const p=this.ic[e.a];p.style.display='block';const q=cl(e.v/(.2*e.a2));p.style.transform=`translate(${540-120-900*q*q}px,470px)`;}
+  const nd=Math.round(n);this.nd.textContent=nd>1?fr(nd)+' CHIFFRES':'';
+  tag('');fleche(0);
+ }
+};

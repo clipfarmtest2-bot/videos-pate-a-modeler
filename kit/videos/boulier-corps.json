@@ -1,0 +1,26 @@
+{
+ "id": "boulier-corps",
+ "scene": "boulier",
+ "legende": "COMBIEN DANS TON CORPS ? 1 TIGE = 1 CHIFFRE",
+ "fond": ["#2a4a6e", "#2d4f74", "#31547a", "#355a80", "#31547a", "#2d4f74"],
+ "objets": [
+  {"nom": "TES ATOMES", "fig": "atome", "chiffres": "7000000000000000000000000000", "texte": "UN NOMBRE À 28 CHIFFRES !", "titre": ["TU EN AS 7 SUIVI", "DE 27 ZÉROS ?!"]},
+  {"nom": "TES DENTS DE LAIT", "fig": "dentlait", "n": 20, "texte": "20", "dt": 1.5, "titre": ["DEVINE COMBIEN", "TU EN AS…"]},
+  {"nom": "TES DENTS (ADULTE)", "fig": "dent", "n": 32, "texte": "32", "dt": 1.7},
+  {"nom": "TES OS (ADULTE)", "fig": "os", "n": 206, "texte": "206", "dt": 1.9},
+  {"nom": "LES OS D'UN BÉBÉ", "fig": "osbebe", "n": 300, "texte": "≈ 300 PIÈCES", "dt": 2.7, "titre": ["UN BÉBÉ EN A", "PLUS QUE TOI !"]},
+  {"nom": "TES NEURONES", "fig": "neurone", "n": 86000000000, "texte": "≈ 86 MILLIARDS", "dt": 2.8},
+  {"nom": "TES CELLULES", "fig": "cellule", "n": 30000000000000, "texte": "≈ 30 000 MILLIARDS", "dt": 3.0},
+  {"nom": "TES BACTÉRIES", "fig": "bacterie", "n": 40000000000000, "texte": "≈ 40 000 MILLIARDS", "dt": 3.1, "titre": ["PLUS DE BACTÉRIES", "QUE DE CELLULES !"]},
+  {"nom": "TES ATOMES", "fig": "atome", "chiffres": "7000000000000000000000000000", "texte": "≈ 7 SUIVI DE 27 ZÉROS", "dt": 3.8, "titre": ["ET LE RECORD,", "TES ATOMES…"]}
+ ],
+ "fin": [
+  {"dt": 4.4, "titre": ["DEVINÉ ? ÉCRIS-LE", "EN COMMENTAIRE !"], "nom": "TES ATOMES", "texte": "7 000 MILLIARDS DE MILLIARDS DE MILLIARDS"}
+ ],
+ "queue": 2.4,
+ "publication": {
+  "titre": "Un nombre à 28 chiffres dans ton corps ?! Devine lequel",
+  "description": "Dans un corps adulte : 20 dents de lait puis 32 dents définitives (Live Science), 206 os (BioNumbers, Harvard) alors qu'un nouveau-né compte ≈ 300 pièces, os et cartilages, qui fusionnent en grandissant (Live Science), ≈ 86 milliards de neurones (Suzana Herculano-Houzel, BrainFacts), ≈ 30 000 milliards de cellules humaines et un peu moins de 40 000 milliards de bactéries (étude Sender, Fuchs et Milo 2016), et ≈ 7 000 milliards de milliards de milliards d'atomes pour 70 kg, un 7 suivi de 27 zéros (Jefferson Lab). Ce sont des estimations moyennes. Tu avais deviné ?",
+  "hashtags": ["#corpshumain", "#science", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

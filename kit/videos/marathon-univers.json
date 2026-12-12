@@ -1,0 +1,26 @@
+{
+ "id": "marathon-univers",
+ "scene": "marathon",
+ "legende": "13,8 MILLIARDS D'ANNÉES = 1 MARATHON (42 KM)",
+ "fond": ["#9fd8f5", "#a3d0ee", "#a9c8e6", "#b0c0de", "#b8b9d6", "#c1b2ce"],
+ "objets": [
+  {"nom": "NOUS, LES HUMAINS", "fig": "humain", "d": 0.917, "texte": "LES 92 DERNIERS CM !", "titre": ["L'HUMANITÉ ? LES", "92 DERNIERS CM !"]},
+  {"nom": "LE BIG BANG", "fig": "bigbang", "d": 42195, "texte": "DÉPART : KM 0", "dt": 1.6, "titre": ["DEVINE OÙ SONT", "LES DINOSAURES…"]},
+  {"nom": "LA TERRE SE FORME", "fig": "terre", "d": 14065, "texte": "IL RESTE ≈ 14 KM", "dt": 1.8},
+  {"nom": "LES PREMIÈRES CELLULES", "fig": "cellule", "d": 10702, "texte": "IL RESTE ≈ 10,7 KM", "dt": 2.0},
+  {"nom": "LES DINOSAURES", "fig": "dino", "d": 764, "texte": "IL RESTE ≈ 760 M", "dt": 2.9},
+  {"nom": "LA FIN DES DINOSAURES", "fig": "meteore", "d": 202, "texte": "IL RESTE ≈ 200 M", "dt": 2.9},
+  {"nom": "LES PREMIERS HUMAINS", "fig": "humain", "d": 0.917, "texte": "IL RESTE 92 CM !", "dt": 3.1, "titre": ["ET NOUS ?", "PRESQUE RIEN…"]},
+  {"nom": "LES PYRAMIDES", "fig": "pyramide", "d": 0.014, "texte": "IL RESTE 1,4 CM", "dt": 3.0},
+  {"nom": "TA VIE (80 ANS)", "fig": "toi", "d": 0.000245, "texte": "≈ 0,2 MM !", "dt": 3.8, "titre": ["ET TOI DANS", "TOUT ÇA ?"]}
+ ],
+ "fin": [
+  {"dt": 4.4, "titre": ["DEVINÉ ? ÉCRIS-LE", "EN COMMENTAIRE !"], "nom": "TA VIE (80 ANS)", "texte": "0,2 MM SUR 42 KM"}
+ ],
+ "queue": 2.4,
+ "publication": {
+  "titre": "Si l'histoire de l'univers était un marathon… où sont les humains ?",
+  "description": "Les 13,8 milliards d'années de l'univers (NASA) ramenées à un marathon de 42,195 km : la Terre se forme il y a ≈ 4,6 milliards d'années (National Geographic), il reste alors ≈ 14 km ; premières cellules ≈ 3,5 milliards d'années (≈ 10,7 km) ; les dinosaures apparaissent vers 250 millions d'années (≈ 760 m) et disparaissent il y a 66 millions d'années (≈ 200 m) ; Homo sapiens apparaît il y a ≈ 300 000 ans (Smithsonian) : les 92 derniers centimètres ; la grande pyramide date de ≈ 2560 av. J.-C. (≈ 1,4 cm) et une vie de 80 ans fait ≈ 0,2 mm. Dates arrondies (estimations), distances calculées à la règle de trois. Tu avais deviné où étaient les dinosaures ?",
+  "hashtags": ["#univers", "#histoire", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
