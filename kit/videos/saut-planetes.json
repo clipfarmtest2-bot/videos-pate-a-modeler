@@ -1,0 +1,26 @@
+{
+ "id": "saut-planetes",
+ "scene": "saut",
+ "legende": "SI TU SAUTES 50 CM SUR TERRE…",
+ "fond": ["#2a1f4d", "#1f2457", "#1a2a5e", "#16295a", "#1b2150", "#231a46"],
+ "objets": [
+  {"nom": "SUR LE SOLEIL", "sol": "soleil", "h": 0.018, "texte": "≈ 1,8 CM", "titre": ["TU SAUTERAIS", "17 M DE HAUT ?"]},
+  {"nom": "SUR JUPITER", "sol": "jupiter", "h": 0.2, "texte": "≈ 20 CM", "dt": 1.6},
+  {"nom": "SUR NEPTUNE", "sol": "neptune", "h": 0.44, "texte": "≈ 44 CM", "dt": 1.7},
+  {"nom": "SUR TERRE", "sol": "terre", "h": 0.5, "texte": "50 CM", "dt": 1.9, "titre": ["ET CHEZ NOUS,", "SUR TERRE…"]},
+  {"nom": "SUR VÉNUS", "sol": "venus", "h": 0.55, "texte": "≈ 55 CM", "dt": 2.8},
+  {"nom": "SUR MARS", "sol": "mars", "h": 1.32, "texte": "≈ 1,3 M", "dt": 3.0},
+  {"nom": "SUR LA LUNE", "sol": "lune", "h": 3.0, "texte": "≈ 3 M", "dt": 3.1, "titre": ["SUR LA LUNE,", "ÇA DÉCOLLE !"]},
+  {"nom": "SUR PLUTON", "sol": "pluton", "h": 7.9, "texte": "≈ 7,9 M", "dt": 3.3},
+  {"nom": "SUR CÉRÈS", "sol": "ceres", "h": 17.2, "texte": "≈ 17 M", "dt": 3.8, "titre": ["ET LE ROI", "DU SAUT…"]}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["ET SUR UNE", "COMÈTE ?"], "nom": "LA COMÈTE 67P", "texte": "TU NE RETOMBERAIS JAMAIS !"}
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Jusqu'où tu sauterais sur chaque planète ?",
+  "description": "Si tu sautes 50 cm sur Terre, avec le même élan tu monterais ≈ 1,8 cm sur le Soleil, ≈ 20 cm sur Jupiter, ≈ 44 cm sur Neptune, ≈ 55 cm sur Vénus, ≈ 1,3 m sur Mars, ≈ 3 m sur la Lune, ≈ 7,9 m sur Pluton et ≈ 17 m sur la planète naine Cérès. Calcul simplifié (estimation) à partir de la gravité de surface donnée par la NASA (fiches NSSDC et JPL ; Wikipédia pour Cérès), en supposant qu'on puisse se tenir debout sur les planètes gazeuses et sans compter la combinaison. Sur la comète 67P, la vitesse de libération est d'environ 1 m/s : ton saut t'enverrait dans l'espace. Tu voudrais sauter sur quelle planète ?",
+  "hashtags": ["#espace", "#planetes", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

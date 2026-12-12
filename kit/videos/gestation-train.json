@@ -1,0 +1,26 @@
+{
+ "id": "gestation-train",
+ "scene": "train",
+ "legende": "1 WAGON = 1 MOIS DANS LE VENTRE",
+ "fond": ["#9fd8f5", "#a7d3ef", "#b4cde8", "#c3c7e0", "#d2c2d6", "#e3c0c4"],
+ "objets": [
+  {"nom": "LA SOURIS", "fig": "souris", "n": 0.67, "texte": "≈ 20 JOURS", "titre": ["QUI RESTE 22 MOIS", "DANS LE VENTRE ?"]},
+  {"nom": "LE LAPIN", "fig": "lapin", "n": 1, "texte": "≈ 1 MOIS", "dt": 1.6},
+  {"nom": "LE CHAT", "fig": "chat", "n": 2, "texte": "≈ 2 MOIS", "dt": 1.7},
+  {"nom": "LE LION", "fig": "lion", "n": 3.6, "texte": "≈ 110 JOURS", "dt": 1.9},
+  {"nom": "L'HIPPOPOTAME", "fig": "hippo", "n": 7.8, "texte": "≈ 8 MOIS", "dt": 2.9},
+  {"nom": "TOI", "fig": "bebe", "n": 9, "texte": "9 MOIS", "dt": 3.0, "titre": ["ET TOI, TU ES", "RESTÉ COMBIEN ?"]},
+  {"nom": "LA BALEINE BLEUE", "fig": "baleine", "n": 12, "texte": "≈ 1 AN", "dt": 3.0},
+  {"nom": "LA GIRAFE", "fig": "girafe", "n": 15, "texte": "≈ 15 MOIS", "dt": 3.0, "titre": ["PLUS GRAND,", "PLUS LONG…"]},
+  {"nom": "L'ÉLÉPHANT", "fig": "elephant", "n": 22, "texte": "≈ 22 MOIS", "dt": 3.8, "titre": ["LE RECORD DES", "MAMMIFÈRES !"]}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["ET ELLE ? ENCORE", "PLUS LONGTEMPS !"], "nom": "LA SALAMANDRE NOIRE", "texte": "2 À 4 ANS (EN MONTAGNE)"}
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "22 mois dans le ventre de sa maman ? Le record des mammifères",
+  "description": "Durée de gestation, 1 wagon = 1 mois : souris ≈ 20 jours, lapin ≈ 1 mois, chat ≈ 2 mois, lion ≈ 110 jours, hippopotame ≈ 8 mois, humain 9 mois, baleine bleue ≈ 1 an (300 à 400 jours), girafe ≈ 15 mois, éléphant d'Afrique ≈ 22 mois, record des mammifères (National Geographic, IFAW, AnimalSake). La salamandre noire des Alpes porte ses petits 2 à 4 ans selon l'altitude (National Geographic). Ce sont des moyennes (estimations) qui varient d'un individu à l'autre. Tu connaissais le record de l'éléphant ?",
+  "hashtags": ["#animaux", "#bebe", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
