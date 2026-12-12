@@ -1,0 +1,26 @@
+{
+ "id": "envergure-ailes",
+ "scene": "ruban",
+ "legende": "L'ENVERGURE : D'UN BOUT D'AILE À L'AUTRE",
+ "fond": ["#8fd0ff", "#97cdf8", "#a3c8ee", "#b0c3e3", "#bfbed6", "#cfbac8"],
+ "objets": [
+  {"nom": "LE MOINEAU", "fig": "moineau", "m": 0.24, "aff": {"n": 24, "pre": "≈ ", "suf": " CM"}, "titre": ["DES AILES", "DE 11 MÈTRES ?!"]},
+  {"nom": "LE PIGEON RAMIER", "fig": "pigeon", "m": 0.78, "aff": {"n": 78, "pre": "≈ ", "suf": " CM"}, "dt": 1.6},
+  {"nom": "LA BUSE", "fig": "buse", "m": 1.2, "aff": {"n": 1.2, "dec": 1, "pre": "≈ ", "suf": " M"}, "dt": 1.8},
+  {"nom": "LE MILAN ROYAL", "fig": "milan", "m": 1.85, "aff": {"n": 1.9, "dec": 1, "pre": "≈ ", "suf": " M"}, "dt": 2.0},
+  {"nom": "L'AIGLE ROYAL", "fig": "aigle", "m": 2.2, "aff": {"n": 2.2, "dec": 1, "pre": "≈ ", "suf": " M"}, "dt": 3.0, "titre": ["ET LES GÉANTS", "DU CIEL…"]},
+  {"nom": "LE MARABOUT", "fig": "marabout", "m": 3.2, "aff": {"n": 3.2, "dec": 1, "pre": "JUSQU'À ", "suf": " M"}, "dt": 3.0},
+  {"nom": "LE CONDOR DES ANDES", "fig": "condor", "m": 3.3, "aff": {"n": 3.3, "dec": 1, "pre": "JUSQU'À ", "suf": " M"}, "dt": 3.0},
+  {"nom": "L'ALBATROS HURLEUR", "fig": "albatros", "m": 3.63, "aff": {"n": 3.63, "dec": 2, "pre": "RECORD : ", "suf": " M"}, "dt": 3.1, "titre": ["LE RECORD DES", "OISEAUX !"]},
+  {"nom": "LE QUETZALCOATLUS", "fig": "quetzal", "m": 11, "aff": {"n": 11, "pre": "≈ ", "suf": " M"}, "dt": 3.8, "titre": ["ET IL Y A TRÈS", "LONGTEMPS…"]}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["UN REPTILE VOLANT", "DISPARU, GRAND…"], "nom": "LE QUETZALCOATLUS", "texte": "COMME UN PETIT AVION !"}
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "Des ailes de 11 mètres ? Le géant qui volait",
+  "description": "Envergure (d'un bout d'aile à l'autre) : moineau domestique ≈ 24 cm et pigeon ramier ≈ 78 cm (Wildlife Trusts), buse variable ≈ 1,2 m et milan royal ≈ 1,9 m (RSPB), aigle royal ≈ 2,2 m (Wildlife Trusts), marabout jusqu'à 3,2 m (Natural History Museum), condor des Andes jusqu'à 3,3 m (estimation, Wikipédia), albatros hurleur : record de 3,63 m (Guinness World Records). Le Quetzalcoatlus, un reptile volant disparu (ptérosaure), avait environ 11 m d'envergure selon le Natural History Museum de Londres, celle d'un petit avion (estimation). Quel oiseau tu as déjà vu en vrai ?",
+  "hashtags": ["#oiseaux", "#animaux", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

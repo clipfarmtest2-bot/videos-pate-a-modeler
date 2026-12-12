@@ -161,6 +161,12 @@
    "heure": "18:00",
    "id": "legumes-geants",
    "titre": "Une citrouille de 1,3 tonne ? Les records du potager"
+  },
+  {
+   "date": "2026-12-18",
+   "heure": "18:00",
+   "id": "envergure-ailes",
+   "titre": "Des ailes de 11 mètres ? Le géant qui volait"
   }
  ],
  "sujets_traites": [
@@ -195,7 +201,8 @@
   "durée de gestation (souris ≈ 20 jours → éléphant ≈ 22 mois, 1 wagon = 1 mois, fin : salamandre noire 2 à 4 ans)",
   "hauteur d'un saut de 50 cm sur chaque astre (Soleil ≈ 1,8 cm → Cérès ≈ 17 m, fin : sur la comète 67P on ne retombe pas)",
   "ballons d'hélium pour soulever des objets (≈ 12 g par ballon : colibri 1 ballon → tour Eiffel ≈ 830 millions, fin : toi ≈ 6 100 ballons)",
-  "records Guinness des fruits et légumes les plus lourds (fraise 289 g → citrouille 1 295,8 kg, fin : ≈ 4 500 fraises record)"
+  "records Guinness des fruits et légumes les plus lourds (fraise 289 g → citrouille 1 295,8 kg, fin : ≈ 4 500 fraises record)",
+  "envergure des ailes (moineau ≈ 24 cm → albatros hurleur record 3,63 m → Quetzalcoatlus ≈ 11 m, fin : comme un petit avion)"
  ],
  "scenes_utilisees": [
   "barres v (piles de pièces) — argent",
@@ -229,7 +236,8 @@
   "train (1 wagon = 1 mois : le train sort du tunnel, 1 rangée = 1 an, l'animal voyage sur la locomotive) — gestation",
   "saut (un astronaute saute sur chaque astre, le sol change sous ses pieds, toise graduée, la caméra le suit vers le haut) — saut sur les planètes",
   "ballons (une grappe de ballons gonfle au-dessus de chaque objet jusqu'à l'envol, grappe et objet à la même échelle) — ballons d'hélium",
-  "pompe (une pompe à vélo gonfle chaque fruit jusqu'à sa taille record, l'ancien recule, la caméra s'éloigne) — légumes géants"
+  "pompe (une pompe à vélo gonfle chaque fruit jusqu'à sa taille record, l'ancien recule, la caméra s'éloigne) — légumes géants",
+  "ruban (un oiseau vu de face plane ailes déployées au-dessus d'un mètre ruban de couturière qui se déroule, pointillés aux bouts des ailes) — envergure"
  ],
  "idees_en_reserve": []
 }
