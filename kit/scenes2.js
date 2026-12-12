@@ -1842,3 +1842,72 @@ SCENES.pompe={
   tag('');fleche(0);
  }
 };
+// ================= scène 27 : ruban (un oiseau plane ailes déployées au-dessus d'un mètre ruban de couturière qui se déroule) =================
+// oiseau vu de face, cadre -200 -90 400 180 : bouts des ailes à x = ±200
+function oiseauFace(p){
+ const W=p.type,ty=p.tipY||0;
+ let aile;
+ if(W=='membrane')aile=`<path d="M-16 -10L-200 ${ty-30}Q-170 0 -150 6Q-130 -6 -110 10Q-90 0 -70 16Q-50 6 -18 22Z" fill="${p.w}"/><path d="M-16 -10L-200 ${ty-30}" stroke="${p.t}" stroke-width="8" stroke-linecap="round"/>`;
+ else{const th=W=='pointu'?14:W=='court'?34:26,tip=`-200 ${ty}`;
+  aile=`<path d="M-16 -8C-70 ${-th-14} -150 ${-th} ${tip.replace(' ',' ')}C-150 ${th*.7} -80 ${th+6} -16 18Z" fill="${p.w}"/><path d="M-130 ${-th*.9}C-160 ${-th*.7} -185 -10 -200 ${ty}C-170 ${th*.5} -150 ${th*.6} -128 ${th*.7}Z" fill="${p.t}"/>`+
+   (W=='large'?[0,1,2,3].map(j=>`<path d="M${-190+j*12} ${ty-4+j*5}l-16 ${3+j*3}" stroke="${p.t}" stroke-width="7" stroke-linecap="round"/>`).join(''):'')+
+   (p.pan?`<path d="M-120 ${-th*.2}C-90 ${th*.3} -60 ${th*.6} -30 ${th*.6}" stroke="${p.pan}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'');}
+ const bec=p.bl?`<path d="M-6 -30L0 ${-30+p.bl}L6 -30Z" fill="${p.bk}"/>`:`<path d="M-7 -30L0 -16L7 -30Z" fill="${p.bk}"/>`;
+ return `<g class="ral">${aile}</g><g class="rar" transform="scale(-1 1)">${aile}</g><path d="M-14 46L0 76L14 46Z" fill="${p.q||p.w}"/><ellipse cx="0" cy="12" rx="24" ry="40" fill="${p.b}"/>${p.v?`<ellipse cx="0" cy="${-14}" rx="20" ry="9" fill="${p.v}"/>`:''}<circle cx="0" cy="-36" r="${p.hr||18}" fill="${p.h}"/>${p.cr?`<path d="M0 -50Q-30 -90 -40 -60Q-14 -58 0 -50Z" fill="${p.cr}"/>`:''}${bec}<circle cx="-8" cy="-40" r="3.5" fill="${NOIR}"/><circle cx="8" cy="-40" r="3.5" fill="${NOIR}"/>`;}
+const RUB_F={
+ moineau:{type:'court',w:'#a87a52',t:'#5a3a22',b:'#c9a27a',h:'#8a8f99',bk:'#3b3550',v:'#f2efe6',q:'#7a5232'},
+ pigeon:{type:'court',w:'#9aa2b0',t:'#3b3550',b:'#b6a0b0',h:'#8d95a3',bk:'#ffb3c0',v:'#ffffff',q:'#7b8391'},
+ buse:{type:'large',w:'#a87a52',t:'#3b2618',b:'#e9d5b0',h:'#8a5a33',bk:'#ffd23d',q:'#8a5a33',tipY:-8},
+ milan:{type:'large',w:'#c0603a',t:'#2b2f3a',b:'#d9824a',h:'#e9e4dc',bk:'#ffd23d',q:'#e0453a',tipY:-10},
+ aigle:{type:'large',w:'#5a3a22',t:'#2b1d12',b:'#6e4526',h:'#c98a4b',bk:'#ffd23d',q:'#3b2618',tipY:-12},
+ marabout:{type:'large',w:'#3b3550',t:'#22222e',b:'#f2f2ee',h:'#f4b6c4',bk:'#d9c7a8',bl:46,hr:15,q:'#3b3550',tipY:-6},
+ condor:{type:'large',w:'#2b2f3a',t:'#1b1b2e',pan:'#f2f2ee',b:'#2b2f3a',h:'#d9604a',bk:'#e9e4dc',v:'#ffffff',q:'#2b2f3a',tipY:-14},
+ albatros:{type:'pointu',w:'#3b3550',t:'#22222e',b:'#ffffff',h:'#ffffff',bk:'#f4c18a',bl:30,q:'#e9e4dc',tipY:6},
+ quetzal:{type:'membrane',w:'#d9a066',t:'#8a5a33',b:'#a8744a',h:'#c98a4b',bk:'#e9d5b0',bl:70,hr:16,cr:'#e0453a',q:'#a8744a',tipY:-10},
+};
+SCENES.ruban={
+ X0:110,SP:860,BY:780,RY:1010,
+ init(){this.A=rythme();this.S=O.map(o=>this.SP/o.m);this.FP=LT/Math.max(1,Math.round(LT/.9));
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.45*a:0,{cs:i?t0+.45*a:-9,dur:.65*a,...(o.aff||{})});
+   if(i)SONS.push({t:t0,s:'whoosh',d:.4*a/V,fc:800,g:.3},{t:t0+.35*a,s:'whoosh',d:.3*a/V,fc:1400,g:.22},{t:t0+.45*a,s:'zip',d:.65*a/V,f:420,g:.3},{t:t0+.45*a,s:'compteur',n:14,f:1000,pas:.65*a/14,g:.1},{t:t0+1.12*a,s:'toc',f:900,g:.3},{t:t0+1.15*a,s:'note',k:i,g:.25});
+   else SONS.push({t:.05,s:'whoosh',d:.3,fc:1400,g:.2},{t:.6,s:'note',k:0,g:.25});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'pip',g:.2});
+  SONS.push({t:TR,s:'zip',d:.7/V,f:900,g:.25},{t:TR+.5,s:'whoosh',d:.4/V,fc:1400,g:.22});},
+ etat(t){   // cur/prev oiseaux, s : px par mètre, L : longueur déroulée (m), arrivée de l'oiseau (y), départ du précédent
+  if(RB){const q=eio(cl(RP/.55)),c=eio(cl((RP-.15)/.65));return {s:llog(this.S[N-1],this.S[0],q),L:lerp(O[N-1].m,O[0].m,q),cur:0,cy:-(1-c)*700,prev:N-1,pq:cl(RP/.4)};}
+  if(FT.length&&t>=FT[0])return {s:this.S[N-1],L:O[N-1].m,cur:N-1,cy:0,prev:-1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {s:this.S[0],L:O[0].m,cur:0,cy:0,prev:-1};
+  const z=eio(cl(v/(.4*a))),c=eio(cl((v-.15*a)/(.35*a))),u=eo(cl((v-.45*a)/(.65*a)));
+  return {s:llog(this.S[k-1],this.S[k],z),L:lerp(O[k-1].m,O[k].m,u),cur:k,cy:-(1-c)*1100,prev:k-1,pq:cl(v/(.4*a))};},
+ build(L){let h=`<svg id="rsv" width="1080" height="1920" style="position:absolute;left:0;top:0;filter:url(#f-clay) drop-shadow(4px 8px 6px rgba(8,8,40,.45))"><path id="rgd" fill="none" stroke="#fff6e3" stroke-width="5" stroke-dasharray="14 12" opacity=".8"/><rect id="rtp" y="${this.RY}" height="74" rx="8" fill="#ffd23d"/><path id="rtk" fill="none" stroke="#5a4a1a" stroke-width="4"/>`;
+  for(let j=0;j<14;j++)h+=`<text class="rtx" y="${this.RY+64}" font-family="Fredoka" font-weight="700" font-size="30" text-anchor="middle" fill="#5a4a1a"></text>`;
+  h+=`<rect id="rbt" y="${this.RY-4}" width="24" height="82" rx="6" fill="#b9c0cc"/><circle cx="62" cy="${this.RY+37}" r="66" fill="#e0453a"/><circle cx="62" cy="${this.RY+37}" r="40" fill="#ff7a6a"/><circle cx="62" cy="${this.RY+37}" r="14" fill="#fff6e3"/></svg>`;
+  for(let j=0;j<4;j++)h+=`<div class="clay rnu" style="width:240px;height:84px"><svg viewBox="0 0 260 90" width="240" height="84" style="display:block"><ellipse cx="130" cy="60" rx="120" ry="30" fill="#ffffff"/><circle cx="90" cy="46" r="34" fill="#ffffff"/><circle cx="150" cy="38" r="40" fill="#ffffff"/></svg></div>`;
+  O.forEach((o,i)=>h+=`<div id="rb${i}" class="clay" style="display:none">${svgf('-200 -90 400 180',oiseauFace(RUB_F[o.fig]))}</div>`);
+  h+=legendeDiv('rlg',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  Object.assign(this,{b:O.map((_,i)=>g('rb'+i)),tp:g('rtp'),tk:g('rtk'),gd:g('rgd'),bt:g('rbt'),tx:[...L.querySelectorAll('.rtx')],nu:[...L.querySelectorAll('.rnu')]});g('rlg').textContent=D.legende||'';},
+ draw(t,bi){
+  const e=this.etat(t),s=e.s,X0=this.X0,RY=this.RY;
+  this.nu.forEach((n,j)=>n.style.transform=`translate(${((j*330+1400*t/LT)%1400)-260}px,${500+j*60+(j%2)*30}px) scale(${.7+.08*j})`);
+  // ruban : longueur déroulée, graduations qui se resserrent quand la caméra recule
+  const len=Math.max(30,e.L*s);this.tp.setAttribute('x',X0-10);this.tp.setAttribute('width',len+10);this.bt.setAttribute('x',X0+len-6);
+  const steps=[.01,.02,.05,.1,.2,.5,1,2,5],st=steps.find(x=>x*s>=110)||5;let d='',j=0;
+  for(let m=0;m*s<=len+1;m+=st/5){const x=X0+m*s,maj=Math.abs(m/st-Math.round(m/st))<1e-6;d+=`M${x.toFixed(1)} ${RY}v${maj?34:18}`;
+   if(maj&&j<this.tx.length&&m>0){const el=this.tx[j++];el.setAttribute('x',x.toFixed(1));el.textContent=m<1-1e-9?fr(Math.round(m*100))+' CM':(Math.abs(m-Math.round(m))<1e-9?fr(Math.round(m)):m.toFixed(1).replace('.',','))+' M';}}
+  for(;j<this.tx.length;j++)this.tx[j].textContent='';
+  this.tk.setAttribute('d',d);
+  // oiseaux : battements d'ailes réguliers (boucle parfaite)
+  this.b.forEach(x=>x.style.display='none');
+  const fl=Math.sin(2*Math.PI*t/this.FP);
+  const put=(i,sc,dx,dy,op)=>{const el=this.b[i],w=O[i].m*sc,hh=w*180/400;el.style.display='block';el.style.width=w+'px';el.style.height=hh+'px';el.style.opacity=op??1;
+   el.style.transform=`translate(${X0+w/2+dx-w/2+jit(bi,i*7+1,1.2)}px,${this.BY-hh/2+dy+jit(bi,i*7+2,1.2)}px) rotate(${jit(bi,i*7+3,.5)}deg)`;
+   el.querySelectorAll('.ral,.rar').forEach((g,k)=>g.setAttribute('transform',`${k?'scale(-1 1) ':''}rotate(${(7*fl).toFixed(2)} -16 0)`));};
+  if(e.prev>=0&&e.pq<1){const q=e.pq;put(e.prev,this.S[e.prev],0,-1200*q*q-20*fl);}
+  put(e.cur,s,0,e.cy-10*fl);
+  // repères pointillés : bouts des ailes → ruban
+  const w=O[e.cur].m*s,gy=this.BY+e.cy;this.gd.setAttribute('d',e.cy<-5?'':`M${X0} ${gy}V${RY}M${X0+w} ${gy}V${RY}`);
+  tag('');fleche(0);
+ }
+};

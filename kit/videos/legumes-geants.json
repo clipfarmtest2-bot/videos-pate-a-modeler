@@ -1,0 +1,26 @@
+{
+ "id": "legumes-geants",
+ "scene": "pompe",
+ "legende": "RECORDS DU MONDE (GUINNESS)",
+ "fond": ["#bfe6f5", "#c3e3ef", "#c9dfe6", "#d1dadc", "#dad5d2", "#e3d0c8"],
+ "objets": [
+  {"nom": "LA FRAISE", "fig": "fraise", "kg": 0.289, "aff": {"n": 289, "suf": " G"}, "titre": ["UNE CITROUILLE", "DE 1,3 TONNE ?!"]},
+  {"nom": "LA POMME DE TERRE", "fig": "patate", "kg": 4.98, "aff": {"n": 4.98, "dec": 2, "suf": " KG"}, "dt": 1.6},
+  {"nom": "LE CITRON", "fig": "citron", "kg": 5.265, "aff": {"n": 5.27, "dec": 2, "suf": " KG"}, "dt": 1.8},
+  {"nom": "LA TOMATE", "fig": "tomate", "kg": 7.661, "aff": {"n": 7.66, "dec": 2, "suf": " KG"}, "dt": 2.0, "titre": ["ON CONTINUE", "À POMPER !"]},
+  {"nom": "LA BETTERAVE", "fig": "betterave", "kg": 26.02, "aff": {"n": 26, "suf": " KG"}, "dt": 3.0},
+  {"nom": "LE CHOU-FLEUR", "fig": "choufleur", "kg": 27.48, "aff": {"n": 27.5, "dec": 1, "suf": " KG"}, "dt": 3.0},
+  {"nom": "LA COURGE", "fig": "courge", "kg": 116.4, "aff": {"n": 116, "suf": " KG"}, "dt": 3.0, "titre": ["ET ÇA CONTINUE", "DE GONFLER…"]},
+  {"nom": "LA PASTÈQUE", "fig": "pasteque", "kg": 159, "aff": {"n": 159, "suf": " KG"}, "dt": 3.1},
+  {"nom": "LA CITROUILLE", "fig": "citrouille", "kg": 1295.8, "aff": {"n": 1296, "suf": " KG"}, "dt": 3.8, "titre": ["ET LA REINE", "DU POTAGER…"]}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["ELLE PÈSE AUTANT", "QUE…"], "nom": "LA CITROUILLE", "texte": "≈ 4 500 FRAISES RECORD !"}
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "Une citrouille de 1,3 tonne ? Les records du potager",
+  "description": "Records du monde Guinness : fraise 289 g (2021), pomme de terre 4,98 kg (2011), citron 5,265 kg (2003), tomate 7,661 kg (2025), betterave 26,02 kg (2026), chou-fleur 27,48 kg (2014), courge (marrow) 116,4 kg (2021), pastèque 159 kg (2013) et citrouille 1 295,8 kg (octobre 2026), soit environ 4 500 fraises record. Les tailles sont dessinées d'après le poids (illustration, pas à l'échelle exacte). Lequel t'impressionne le plus ?",
+  "hashtags": ["#potager", "#record", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
