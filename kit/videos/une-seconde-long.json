@@ -1,0 +1,133 @@
+{
+ "id": "une-seconde-long",
+ "scene": "intro",
+ "base": "seconde",
+ "vitesse": 1.0,
+ "rythme": true,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE :",
+  "sq": "QU'EST-CE QUI ARRIVE LE PLUS<br>SOUVENT EN 1 SECONDE ?",
+  "c": [
+   "bebe",
+   "eclair",
+   "seisme"
+  ]
+ },
+ "legende": "EN 1 SECONDE…",
+ "fond": [
+  "#1d3a5e",
+  "#20406a",
+  "#234674",
+  "#264c7e",
+  "#234674",
+  "#20406a"
+ ],
+ "objets": [
+  {
+   "nom": "LES TREMBLEMENTS DE TERRE",
+   "mode": "seisme",
+   "texte": "MOINS D'1",
+   "info": "PLUSIEURS MILLIONS PAR AN",
+   "titre": [
+    "EN 1 SECONDE,",
+    "IL Y A…"
+   ]
+  },
+  {
+   "nom": "TON CŒUR",
+   "mode": "coeur",
+   "texte": "≈ 1 BATTEMENT",
+   "info": "60 À 100 PAR MINUTE AU REPOS",
+   "dt": 9.0
+  },
+  {
+   "nom": "LES NAISSANCES",
+   "mode": "bebe",
+   "icones": 4,
+   "texte": "≈ 4 BÉBÉS",
+   "info": "≈ 360 000 PAR JOUR",
+   "dt": 3.8
+  },
+  {
+   "nom": "LA STATION SPATIALE",
+   "mode": "iss",
+   "texte": "≈ 7,8 KM PARCOURUS",
+   "info": "UN TOUR DE LA TERRE EN ≈ 92 MIN",
+   "dt": 3.8
+  },
+  {
+   "nom": "LA TERRE",
+   "mode": "terre",
+   "texte": "≈ 30 KM PARCOURUS",
+   "info": "≈ 107 000 KM/H AUTOUR DU SOLEIL",
+   "dt": 3.8
+  },
+  {
+   "nom": "LES ÉCLAIRS",
+   "mode": "eclair",
+   "icones": 40,
+   "texte": "≈ 40 ÉCLAIRS",
+   "info": "≈ 3,5 MILLIONS PAR JOUR",
+   "titre": [
+    "RÉPONSE : B !",
+    "LES ÉCLAIRS"
+   ],
+   "dt": 3.8
+  },
+  {
+   "nom": "UNE ABEILLE",
+   "mode": "abeille",
+   "texte": "230 BATTEMENTS D'AILES",
+   "info": "UNE MOUCHE DES FRUITS : 200",
+   "titre": [
+    "ET CE N'EST",
+    "PAS FINI…"
+   ],
+   "dt": 3.8
+  },
+  {
+   "nom": "LA LUMIÈRE",
+   "mode": "lumiere",
+   "texte": "300 000 KM PARCOURUS",
+   "info": "RIEN NE VA PLUS VITE",
+   "dt": 3.8
+  },
+  {
+   "nom": "LE SOLEIL",
+   "mode": "soleil",
+   "texte": "620 MILLIONS DE TONNES",
+   "info": "D'HYDROGÈNE FUSIONNÉES",
+   "titre": [
+    "LE SOLEIL FUSIONNE",
+    "SON HYDROGÈNE…"
+   ],
+   "dt": 4.5
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "EN 1 SECONDE",
+   "texte": "≈ 40 ÉCLAIRS, ≈ 4 BÉBÉS"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Que se passe-t-il en 1 seconde ? 9 réponses folles",
+  "description": "En 1 seconde : moins d'un tremblement de terre (plusieurs millions par an, USGS via IRIS), environ 1 battement de cœur (60 à 100 par minute au repos, Mayo Clinic), environ 4 naissances (132 millions en 2025, Our World in Data d'après l'ONU, soit ≈ 360 000 par jour), la station spatiale parcourt ≈ 7,8 km (≈ 28 000 km/h selon la NASA, un tour de Terre en ≈ 92 min selon Caltech), la Terre ≈ 30 km autour du Soleil (≈ 107 000 km/h, Chandra/Harvard), environ 40 éclairs (NOAA, soit ≈ 3,5 millions par jour), 230 battements d'ailes d'abeille contre 200 pour une mouche des fruits (étude PNAS 2005, université de Californie), la lumière fait 300 000 km (Chandra/Harvard) et le Soleil fusionne 620 millions de tonnes d'hydrogène (National Geographic). Moyennes et arrondis (estimations). Tu avais deviné ?",
+  "hashtags": [
+   "#science",
+   "#planete",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

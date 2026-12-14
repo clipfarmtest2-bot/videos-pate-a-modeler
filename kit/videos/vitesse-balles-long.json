@@ -1,0 +1,168 @@
+{
+ "id": "vitesse-balles-long",
+ "scene": "intro",
+ "base": "radar",
+ "vitesse": 1.0,
+ "rythme": true,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE LE RECORD :",
+  "sq": "QUELLE BALLE VA<br>LE PLUS VITE ?",
+  "c": [
+   "tennis",
+   "golf",
+   "volant"
+  ]
+ },
+ "legende": "RECORDS DE VITESSE",
+ "fond": [
+  "#3a3a6e",
+  "#3a4170",
+  "#3b4872",
+  "#3c4f74",
+  "#3b4872",
+  "#3a4170"
+ ],
+ "objets": [
+  {
+   "nom": "LE BALLON DE FOOT",
+   "sport": "foot",
+   "balle": "foot",
+   "v": 129,
+   "taille": 80,
+   "texte": "129 KM/H",
+   "info": "IL PÈSE 420 À 445 G",
+   "titre": [
+    "DE LA PLUS LENTE…",
+    "À LA PLUS RAPIDE"
+   ]
+  },
+  {
+   "nom": "LA BALLE DE PING-PONG",
+   "sport": "pingpong",
+   "balle": "pingpong",
+   "v": 149,
+   "taille": 50,
+   "texte": "149 KM/H",
+   "info": "ELLE NE PÈSE QUE 2,7 G",
+   "dt": 8.8
+  },
+  {
+   "nom": "LA BALLE DE CRICKET",
+   "sport": "cricket",
+   "balle": "cricket",
+   "v": 161,
+   "taille": 64,
+   "texte": "161 KM/H",
+   "info": "ELLE PÈSE 156 À 163 G",
+   "dt": 3.6
+  },
+  {
+   "nom": "LA BALLE DE BASEBALL",
+   "sport": "baseball",
+   "balle": "baseball",
+   "v": 170,
+   "taille": 66,
+   "texte": "170 KM/H",
+   "info": "ELLE PÈSE 142 À 149 G",
+   "dt": 3.6
+  },
+  {
+   "nom": "LA BALLE DE HURLING",
+   "sport": "hurling",
+   "balle": "sliotar",
+   "v": 181,
+   "taille": 64,
+   "texte": "181 KM/H",
+   "info": "UN SPORT IRLANDAIS",
+   "titre": [
+    "ON ACCÉLÈRE…",
+    "ENCORE !"
+   ],
+   "dt": 3.6
+  },
+  {
+   "nom": "LA BALLE DE TENNIS",
+   "sport": "tennis",
+   "balle": "tennis",
+   "v": 263,
+   "taille": 68,
+   "texte": "263 KM/H",
+   "info": "AU SERVICE !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LA BALLE DE SQUASH",
+   "sport": "squash",
+   "balle": "squash",
+   "v": 267,
+   "taille": 46,
+   "texte": "267 KM/H",
+   "info": "ELLE NE PÈSE QUE 23 À 25 G",
+   "dt": 3.6
+  },
+  {
+   "nom": "LA PELOTE BASQUE",
+   "sport": "pelote",
+   "balle": "pelote",
+   "v": 306,
+   "taille": 62,
+   "texte": "306 KM/H",
+   "info": "PRESQUE UN TGV (320 KM/H)",
+   "titre": [
+    "PLUS VITE QU'UN",
+    "TRAIN ?"
+   ],
+   "dt": 3.6
+  },
+  {
+   "nom": "LA BALLE DE GOLF",
+   "sport": "golf",
+   "balle": "golf",
+   "v": 378,
+   "taille": 54,
+   "texte": "378 KM/H",
+   "info": "PLUS VITE QU'UN TGV EN SERVICE !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE VOLANT DE BADMINTON",
+   "sport": "badminton",
+   "balle": "volant",
+   "v": 565,
+   "taille": 90,
+   "texte": "565 KM/H !",
+   "info": "PRESQUE LE RECORD DU TGV (574,8)",
+   "titre": [
+    "RÉPONSE : C !",
+    "LE BADMINTON"
+   ],
+   "dt": 4.5
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "LE VOLANT DE BADMINTON",
+   "texte": "565 KM/H, LE RECORD"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Quelle balle va le plus vite ? 10 records de vitesse",
+  "description": "Records de vitesse : ballon de foot 129 km/h (2001), ping-pong 149 km/h (Guinness, 2026), cricket 161 km/h, baseball 170 km/h (Guinness, 2010), hurling 181 km/h (2014), service au tennis 263 km/h (2012), squash 267 km/h (2021), pelote basque 306 km/h (2017), balle de golf 378 km/h (Guinness, 2026) et volant de badminton 565 km/h (Guinness, 2023), presque le record du TGV : 574,8 km/h en 2007 (Alstom, SNCF). Un TGV roule jusqu'à 320 km/h en service (SNCF). Poids des balles : TopEndSports et USGA. Les records sans mention Guinness viennent de TopEndSports ; les mesures ne se font pas toutes de la même façon (estimations). Tu avais deviné ?",
+  "hashtags": [
+   "#sport",
+   "#badminton",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

@@ -2099,6 +2099,7 @@ SCENES.intro={
  init(){this.B=SCENES[D.base];this.B.init.call(this.B);const I=D.intro,d=I.dur;
   SONS.push({t:.02,s:'plop',big:.7,g:.7},{t:.05,s:'accord',g:.22},{t:d-.35,s:'whoosh',d:.4/V,fc:900,g:.35});
   if(I.type=='face')SONS.push({t:.45,s:'plop',big:.8,g:.6},{t:.9,s:'pip',g:.3});
+  if(D.rythme)O.forEach((o,i)=>{if(o.info)SONS.push({t:(i?T[i]:d)+(o.infoA||1.3),s:'toc',f:1500,g:.28},{t:(i?T[i]:d)+(o.infoA||1.3)+.02,s:'pip',g:.16});if(i)SONS.push({t:T[i]+.45,s:'plop',big:.35,g:.3});});
   if(I.type=='quiz'){const L5=d>=4;for(let j=0;j<3;j++)SONS.push({t:.3+j*.4,s:'plop',big:.2,g:.45});if(L5)for(let j=0;j<7;j++)SONS.push({t:1.6+j*.55,s:'toc',f:900+j*80,g:.3+j*.03});else for(let j=0;j<3;j++)SONS.push({t:1.4+j*.35,s:'toc',f:900+j*200,g:.35});}
   if(D.musique){const bt=.6*V,seq=[5,7,9,7,6,8,10,8,4,7,9,7,5,7,9,10];for(let k=0,tt=0;tt<TR-.2;k++,tt+=bt){SONS.push({t:tt,s:'note',k:seq[k%16],g:.075,d:.9});if(k%2)SONS.push({t:tt,s:'toc',f:2400,g:.05});if(k%4==0)SONS.push({t:tt,s:'plop',big:.9,g:.16});}}
   if(I.type=='toi')SONS.push({t:1.15,s:'plop',big:.9,g:.7},{t:1.2,s:'pip',g:.3});
@@ -2112,12 +2113,19 @@ SCENES.intro={
   const QC=I.c?I.c.map(k=>QFIG[k]):['girafe','baleine','elephant'].map(k=>({vb:'0 0 240 200',s:F[k]})),qf=(o,w)=>`<div class="clay" style="width:${w}px;height:${w*o.vb.split(' ')[3]/o.vb.split(' ')[2]}px">${svgf(o.vb,o.s)}</div>`;
   if(I.type=='quiz')h=`<div class="ib" data-y="320">${tx(I.q||'DEVINE LE RECORD :',92,Y,YS)}</div><div class="ib" data-y="430" data-t="${L5?.4:0}">${tx(I.sq||'QUI RESTE LE PLUS LONGTEMPS<br>DANS LE VENTRE ?',62,W,WS)}</div>`+QC.map((qo,j)=>`<div class="ib" data-y="${L5?560+j*235:600+j*250}" data-x="-40" data-t="${L5?.3+j*.4:.3+j*.35}" data-b="1"><div style="display:flex;align-items:center;gap:30px"><div class="clay" style="width:110px;height:110px;border-radius:24px;background:${['#2f80da','#4fb56c','#e0453a'][j]};display:flex;align-items:center;justify-content:center">${tx('ABC'[j],80,W,'#22222e')}</div>${qf(qo,Math.min(330,200*qo.vb.split(' ')[2]/qo.vb.split(' ')[3]))}</div></div>`).join('')+`<div class="ib" data-y="${L5?1335:1380}" data-t="${L5?1.4:1.3}">${tx('RÉPONSE À LA FIN…',72,R,RS)}</div>`+(L5?`<div class="ib" data-y="1440" data-t="1.5" data-bar="1"><div class="clay" style="width:700px;height:30px;border-radius:15px;background:#ffd23d"></div></div>`:'');
   if(I.type=='toi')h=`<div class="ib" data-y="300">${tx('TOI : 9 MOIS<br>DANS LE VENTRE…',96,W,WS)}</div><div class="ib" data-y="640" data-x="-240" data-b="1">${fig('bebe',560)}</div><div class="ib" data-y="560" data-x="210" data-t="1.1" data-d="1" data-b="1">${fig('elephant',720)}</div><div class="ib" data-y="1170" data-t="1.25">${tx('LUI : 22 MOIS ?!',110,R,RS)}</div>`;
-  const st=document.getElementById('stage'),ov=document.createElement('div');ov.id='ito';ov.style.cssText=`position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(${D.fond[0]},${D.fond[2]})`;ov.innerHTML=h;st.appendChild(ov);
+  const st=document.getElementById('stage');
+  if(D.rythme){const fi=document.createElement('div');fi.className='ln';fi.id='itinf';fi.style.cssText='position:absolute;left:0;top:1163px;width:1080px;text-align:center;color:#ffe08a;text-shadow:0 4px 0 #b8892b,0 10px 12px rgba(0,0,0,.45)';st.appendChild(fi);
+   const cp=document.createElement('div');cp.className='ln';cp.id='itcpt';cp.style.cssText='position:absolute;left:0;top:0;font-size:40px;color:#fff6e3;background:rgba(0,0,0,.35);padding:4px 20px;border-radius:30px';st.appendChild(cp);this.fi=fi;this.cp=cp;}
+  const ov=document.createElement('div');ov.id='ito';ov.style.cssText=`position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(${D.fond[0]},${D.fond[2]})`;ov.innerHTML=h;st.appendChild(ov);
   this.ov=ov;this.it=[...ov.querySelectorAll('.ib')].map(e=>{e.style.position='absolute';e.style.left='0';e.style.top='0';return {e,y:+e.dataset.y,x:+(e.dataset.x||0),t:+(e.dataset.t||0),b:!!e.dataset.b,d:!!e.dataset.d,bar:!!e.dataset.bar};});},
  draw(t,bi,ev){this.B.draw.call(this.B,t,bi,ev);const d=D.intro.dur,on=t<d&&!RB;
+  if(D.rythme){const fin=FT.length&&t>=FT[0],i=ev.i,o=O[i],ti=(i?T[i]:d)+(o.infoA||1.3),show=!RB&&!fin&&!on&&o.info&&t>=ti;
+   this.fi.style.display=show?'block':'none';if(show){fit(this.fi,o.info,48,.6);this.fi.style.transform=`translate(${jit(bi,990,1)}px,${jit(bi,991,1)}px) scale(${1+.18*Math.exp(-(t-ti)*9)})`;}
+   this.cp.style.display=!RB&&!fin&&!on?'block':'none';this.cp.textContent=`${i+1}/${N}`;this.cp.style.transform=`translate(40px,470px)`;
+   const tv=ev.t>0&&!ev.fin?t-ev.t:9;E.sc.style.transformOrigin='50% 45%';E.sc.style.transform=tv<.5?`scale(${(1+.035*Math.exp(-tv*8)*Math.cos(tv*18)).toFixed(4)})`:'';}
   if(RB&&D.intro.retour!==false){const q=cl((RP-.4)/.6);this.ov.style.display=q>0?'block':'none';this.ov.style.transform=`translate(0,${-1920*(1-q)*(1-q)}px)`;
    this.it.forEach((o,j)=>{o.e.style.visibility=o.t==0?'visible':'hidden';if(o.t==0){const w=o.e.offsetWidth;o.e.style.transform=`translate(${540+o.x-w/2}px,${o.y}px)`;}});
-   E.title.style.visibility=E.label.style.visibility=q>.5?'hidden':'visible';return;}
+   E.title.style.visibility=E.label.style.visibility=q>0?'hidden':'visible';if(this.fi){this.fi.style.display='none';this.cp.style.display='none';}return;}
   E.title.style.visibility=E.label.style.visibility=on&&t<d-.35?'hidden':'visible';
   if(!on){this.ov.style.display='none';return;}
   this.ov.style.display='block';const q=cl((t-(d-.35))/.35);this.ov.style.transform=`translate(0,${-1920*q*q}px)`;
@@ -2130,6 +2138,10 @@ SCENES.intro={
 // ================= figurines des quiz et des scènes 31 à 33 =================
 const CACHALOT=`<path d="M206 60l32-30-4 32 6 26z" fill="#4a5568"/><path d="M8 34Q10 10 60 10H140Q200 14 214 60Q200 100 140 104H40Q8 100 8 70Z" fill="#5f6b7d"/><path d="M14 80Q60 96 150 98" stroke="#4a5568" stroke-width="6" fill="none"/><path d="M20 92q30 10 70 8" stroke="#cfd6df" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="56" cy="46" r="5" fill="${NOIR}"/><path d="M70 24q20-6 40 0" stroke="#7b8799" stroke-width="5" fill="none" stroke-linecap="round"/>`;
 const BALLE={
+ foot:`<circle cx="50" cy="50" r="44" fill="#ffffff"/><path d="M50 32l17 12-6 20H39l-6-20z" fill="#22222e"/><path d="M50 32V8M67 44l22-8M61 64l12 20M39 64L27 84M33 44l-22-8" stroke="#22222e" stroke-width="4"/>`,
+ cricket:`<circle cx="50" cy="50" r="44" fill="#c0303a"/><path d="M14 30q36 20 72 0M14 70q36-20 72 0" stroke="#f6e7c8" stroke-width="4" fill="none" stroke-dasharray="4 4"/><ellipse cx="36" cy="32" rx="10" ry="6" fill="#e06a70" opacity=".7"/>`,
+ sliotar:`<circle cx="50" cy="50" r="44" fill="#f6efdc"/><path d="M8 50q42-24 84 0" stroke="#c9b28c" stroke-width="7" fill="none"/>`,
+ squash:`<circle cx="50" cy="50" r="44" fill="#22222e"/><circle cx="40" cy="40" r="6" fill="#ffd23d"/><circle cx="54" cy="40" r="6" fill="#ffd23d"/><ellipse cx="34" cy="30" rx="10" ry="6" fill="#4a4f5e"/>`,
  pingpong:`<circle cx="50" cy="50" r="44" fill="#ffffff"/><ellipse cx="36" cy="34" rx="12" ry="8" fill="#ffffff" opacity=".9"/><circle cx="50" cy="50" r="44" fill="none" stroke="#e9e4dc" stroke-width="4"/>`,
  baseball:`<circle cx="50" cy="50" r="44" fill="#fbf8f2"/><path d="M22 18q18 32 0 64M78 18q-18 32 0 64" stroke="#e0453a" stroke-width="4" fill="none" stroke-dasharray="5 4"/>`,
  tennis:`<circle cx="50" cy="50" r="44" fill="#d7f04a"/><path d="M14 30q36 20 0 44M86 30q-36 20 0 44" stroke="#ffffff" stroke-width="6" fill="none"/>`,
@@ -2147,6 +2159,10 @@ const QFIG={
 };
 // ================= scène 31 : radar (chaque balle traverse le terrain à sa vitesse relative, le radar flashe) =================
 const RAD_T={   // terrain : cadre 0 0 1080 460
+ foot:`<rect x="0" y="0" width="1080" height="460" fill="#4fb56c"/>${[0,1,2,3,4,5].map(j=>`<rect x="${j*180}" y="0" width="90" height="460" fill="#5fc27a"/>`).join('')}<path d="M0 420H1080M300 140V460" stroke="#ffffff" stroke-width="6" fill="none"/><path d="M940 160h120v240" stroke="#ffffff" stroke-width="12" fill="none"/><path d="M950 170h104v220h-104z" fill="none" stroke="#e9e4dc" stroke-width="2" stroke-dasharray="6 6"/>`,
+ cricket:`<rect x="0" y="0" width="1080" height="460" fill="#6fae58"/><rect x="80" y="240" width="920" height="120" fill="#d9c08a"/><path d="M180 240V360M900 240V360" stroke="#ffffff" stroke-width="6"/>${[0,1,2].map(j=>`<rect x="${940+j*16}" y="170" width="9" height="110" rx="3" fill="#f2e3c6"/>`).join('')}<rect x="936" y="164" width="50" height="8" rx="3" fill="#c98a4b"/>`,
+ hurling:`<rect x="0" y="0" width="1080" height="460" fill="#4fb56c"/><path d="M0 420H1080" stroke="#ffffff" stroke-width="6"/><path d="M960 40V420M1060 40V420M960 300H1060" stroke="#ffffff" stroke-width="12"/><path d="M965 305h90v110h-90z" fill="none" stroke="#e9e4dc" stroke-width="2" stroke-dasharray="6 6"/>`,
+ squash:`<rect x="0" y="0" width="1080" height="460" fill="#e9c58a"/>${[0,1,2,3,4,5,6,7].map(j=>`<path d="M${j*140} 300V460" stroke="#d4ac6c" stroke-width="4"/>`).join('')}<rect x="900" y="0" width="180" height="460" fill="#f6f2ea"/><path d="M900 90H1080M900 300H1080" stroke="#e0453a" stroke-width="8"/><path d="M0 300H900" stroke="#c99d5c" stroke-width="5"/>`,
  pingpong:`<rect x="0" y="0" width="1080" height="460" fill="#4a3a6a"/><rect x="40" y="200" width="1000" height="160" rx="10" fill="#2f6fb5"/><path d="M40 280H1040M40 200V360M1040 200V360" stroke="#ffffff" stroke-width="6"/><rect x="532" y="150" width="16" height="130" fill="#e9e4dc"/><path d="M540 160V280" stroke="#ffffff" stroke-width="22" stroke-dasharray="4 6" opacity=".7"/>`,
  baseball:`<rect x="0" y="0" width="1080" height="460" fill="#4fb56c"/><path d="M0 300Q540 230 1080 300V460H0Z" fill="#c98a4b"/><rect x="980" y="270" width="60" height="30" fill="#ffffff"/><path d="M0 380H1080" stroke="#ffffff" stroke-width="6" opacity=".6"/>`,
  tennis:`<rect x="0" y="0" width="1080" height="460" fill="#d9824a"/><path d="M40 220H1040V420H40ZM40 320H1040M540 220V420" stroke="#ffffff" stroke-width="7" fill="none"/><rect x="530" y="150" width="20" height="170" fill="#3b3550"/><path d="M540 160V320" stroke="#22222e" stroke-width="18" stroke-dasharray="3 5"/>`,
@@ -2207,9 +2223,13 @@ SCENES.seconde={
   h+=`<div id="ssol" class="clay" style="width:${2*R}px;height:${2*R}px;filter:url(#f-clay) drop-shadow(0 0 50px #ff9a2e)">${svgf('0 0 200 212',THERMO_F.soleil)}</div>`;
   h+=`<div id="ssei" class="clay" style="width:300px;height:300px">${svgf('0 0 100 100',SEISME)}</div>`;
   for(let j=0;j<44;j++)h+=`<div class="sic" style="width:70px;height:70px"></div>`;
+  h+=`<div id="scoe" class="clay" style="width:${1.6*R}px;height:${1.6*R*.95}px;filter:url(#f-clay) drop-shadow(0 0 30px #ff3b3b88)">${svgf('0 0 200 190',COEUR)}</div>`;
+  h+=`<div id="siss" class="clay" style="width:220px;height:220px">${svgf('0 0 200 200',EFIG.iss)}</div>`;
+  h+=`<div id="ssol2" class="clay" style="width:280px;height:280px;filter:url(#f-clay) drop-shadow(0 0 40px #ff9a2e)">${svgf('0 0 200 212',THERMO_F.soleil)}</div>`;
+  h+=`<div id="sray" style="width:600px;height:40px;border-radius:20px;background:linear-gradient(90deg,rgba(255,246,200,0),#fff6c8 80%,#ffffff);filter:drop-shadow(0 0 20px #fff3a0)"></div>`;
   h+=legendeDiv('slg3',418);
   L.innerHTML=h;const g=id=>document.getElementById(id);
-  Object.assign(this,{sa:g('ssa'),sh:g('ssh'),sb:g('ssb'),ss:g('sss'),glo:g('sglo'),abe:g('sabe'),sol:g('ssol'),sei:g('ssei'),ic:[...L.querySelectorAll('.sic')]});
+  Object.assign(this,{sa:g('ssa'),sh:g('ssh'),sb:g('ssb'),ss:g('sss'),glo:g('sglo'),abe:g('sabe'),sol:g('ssol'),sei:g('ssei'),coe:g('scoe'),iss:g('siss'),sol2:g('ssol2'),ray:g('sray'),ic:[...L.querySelectorAll('.sic')]});
   this.icS={bebe:svgf('40 20 160 180',TRN_F.bebe),eclair:svgf('0 0 100 100',ECLAIR)};g('slg3').textContent=D.legende||'';},
  draw(t,bi){const e=this.etat(t),o=O[e.cur],R=this.GR,GX=this.GX,GY=this.GY;
   // sablier : il se retourne au début de chaque seconde, puis coule
@@ -2217,9 +2237,13 @@ SCENES.seconde={
   const top=1-u,bot=u;this.sh.setAttribute('d',`M${50-34*top} ${78-60*top}Q50 ${78-60*top-6} ${50+34*top} ${78-60*top}L50 78Z`);
   this.sb.setAttribute('d',`M16 150Q16 ${150-60*bot} 50 ${150-64*bot}Q84 ${150-60*bot} 84 150Z`);this.ss.setAttribute('d',u>0&&u<1?'M50 78V150':'');
   // la scène de la seconde
-  [this.glo,this.abe,this.sol,this.sei].forEach(x=>x.style.display='none');
+  [this.glo,this.abe,this.sol,this.sei,this.coe,this.iss,this.sol2,this.ray].forEach(x=>x.style.display='none');
   const pulse=1+.02*Math.sin(t*6);
-  if(o.mode=='abeille'){const el=this.abe;el.style.display='block';el.style.transform=`translate(${GX-R+jit(bi,840,1)}px,${GY-R*.6+6*Math.sin(t*9)}px)`;
+  if(o.mode=='coeur'){const el=this.coe,q=u>.45&&u<.62?Math.sin(Math.PI*(u-.45)/.17):0;el.style.display='block';el.style.transformOrigin='50% 55%';el.style.transform=`translate(${GX-R*.8}px,${GY-R*.76}px) scale(${1+.22*q})`;}
+  else if(o.mode=='iss'){const g=this.glo;g.style.display='block';g.style.transform=`translate(${GX-R*.8}px,${GY-R*.8}px) scale(.8)`;const a=-Math.PI*.9+u*Math.PI*.5,el=this.iss;el.style.display='block';el.style.transform=`translate(${GX+R*1.0*Math.cos(a)-110}px,${GY+R*1.0*Math.sin(a)-110}px) rotate(${a*57.3+90}deg)`;}
+  else if(o.mode=='terre'){const so=this.sol2;so.style.display='block';so.style.transform=`translate(${GX-140}px,${GY-140}px)`;const a=-2.2+u*1.2,g=this.glo,ex=GX+300*Math.cos(a),ey=GY+260*Math.sin(a);g.style.display='block';g.style.transformOrigin='50% 50%';g.style.transform=`translate(${ex-R}px,${ey-R}px) scale(.36)`;}
+  else if(o.mode=='lumiere'){const g=this.glo;g.style.display='block';g.style.transformOrigin='50% 50%';g.style.transform=`translate(${GX-R}px,${GY-R}px) scale(.75)`;const el=this.ray,ph=((t*1.4)%1);el.style.display='block';el.style.transform=`translate(${-700+ph*2000}px,${GY-140}px)`;}
+  else if(o.mode=='abeille'){const el=this.abe;el.style.display='block';el.style.transform=`translate(${GX-R+jit(bi,840,1)}px,${GY-R*.6+6*Math.sin(t*9)}px)`;
    el.querySelector('.aw1').style.display=bi%2?'none':'';el.querySelector('.aw2').style.display=bi%2?'':'none';}
   else if(o.mode=='soleil'){const el=this.sol;el.style.display='block';el.style.transformOrigin='50% 50%';el.style.transform=`translate(${GX-R}px,${GY-R}px) rotate(${t*8}deg) scale(${pulse})`;}
   else{const el=this.glo;el.style.display='block';el.style.transform=`translate(${GX-R+(o.mode=='seisme'?6*Math.sin(t*40)*(u>.6&&u<.75?1:0):0)+jit(bi,841,1)}px,${GY-R+jit(bi,842,1)}px) scale(${pulse})`;
@@ -2234,7 +2258,8 @@ SCENES.seconde={
 };
 // ================= scène 33 : épicerie (chaque cerveau est pesé sur une balance de cuisine à aiguille, l'animal regarde à côté) =================
 const CERVEAU=`<path d="M20 70Q10 40 34 26Q44 8 66 14Q84 2 104 14Q128 8 140 28Q164 38 158 64Q170 84 150 98Q140 116 112 112Q96 124 76 114Q50 122 38 104Q14 98 20 70Z" fill="#f4a3b5"/><path d="M40 52q14-10 26 0t26 0M44 80q16 10 30 0t30 0M100 40q14 8 30-2M112 74q14-8 28 4M82 22q-4 20 6 34M60 96q6-10 20-8" stroke="#d9728a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="34" rx="12" ry="6" fill="#ffd0dc" opacity=".7"/>`;
-const EPI_A={rat:{vb:'0 0 240 200',s:TFIG.souris.s},chat:{vb:'0 0 200 140',s:COEUR_F.chat.s},lion:{vb:'0 0 240 200',s:TFIG.lion.s},humain:{vb:'44 0 112 200',s:BFIG.personne},
+const ORQUE=`<path d="M206 56l30-28-4 30 6 26z" fill="#1f2230"/><path d="M110 30l10-28 18 32z" fill="#1f2230"/><path d="M8 62Q20 22 90 24H150Q200 30 214 58Q196 96 130 98H60Q10 96 8 62Z" fill="#22252f"/><path d="M20 76Q60 98 140 94Q100 80 60 82Z" fill="#f6f2ea"/><ellipse cx="58" cy="46" rx="16" ry="8" fill="#f6f2ea"/><path d="M150 60q16 10 36 8q-10 14-36 4z" fill="#8a8f99" opacity=".5"/><circle cx="40" cy="54" r="4" fill="#ffffff"/>`;
+const EPI_A={rat:{vb:'0 0 240 200',s:TFIG.souris.s},chien:{vb:'0 0 200 140',s:COEUR_F.chien.s},hippo:{vb:'0 0 240 200',s:TFIG.hippo.s},girafe:{vb:'0 0 240 200',s:TFIG.girafe.s},orque:{vb:'0 0 240 110',s:ORQUE},chat:{vb:'0 0 200 140',s:COEUR_F.chat.s},lion:{vb:'0 0 240 200',s:TFIG.lion.s},humain:{vb:'44 0 112 200',s:BFIG.personne},
  dauphin:{vb:'0 0 200 140',s:MAC_F.dauphin.s},elephant:{vb:'0 0 240 200',s:TFIG.elephant.s},cachalot:{vb:'0 0 240 110',s:CACHALOT}};
 SCENES.epicerie={
  SX:700,PY:820,CY:1110,AX:200,BMAX:420,
