@@ -1,0 +1,116 @@
+{
+ "id": "cerveaux",
+ "scene": "intro",
+ "base": "epicerie",
+ "vitesse": 1.0,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE LE RECORD :",
+  "sq": "QUI A LE PLUS<br>GROS CERVEAU ?",
+  "c": [
+   "elephant",
+   "humain",
+   "cachalot"
+  ]
+ },
+ "legende": "POIDS DU CERVEAU",
+ "fond": [
+  "#e9d9c4",
+  "#e6d2bd",
+  "#e2cbb6",
+  "#ddc3ae",
+  "#e2cbb6",
+  "#e6d2bd"
+ ],
+ "objets": [
+  {
+   "nom": "LE RAT",
+   "fig": "rat",
+   "g": 2,
+   "texte": "2 G",
+   "titre": [
+    "DU PLUS PETIT…",
+    "AU PLUS GROS"
+   ]
+  },
+  {
+   "nom": "LE CHAT",
+   "fig": "chat",
+   "g": 30,
+   "texte": "30 G",
+   "dt": 8.4
+  },
+  {
+   "nom": "LE LION",
+   "fig": "lion",
+   "g": 240,
+   "texte": "240 G",
+   "dt": 3.2
+  },
+  {
+   "nom": "TOI",
+   "fig": "humain",
+   "g": 1350,
+   "texte": "≈ 1,35 KG",
+   "titre": [
+    "ET TOI, TU ES",
+    "EN TÊTE ?"
+   ],
+   "dt": 3.2
+  },
+  {
+   "nom": "LE DAUPHIN",
+   "fig": "dauphin",
+   "g": 1550,
+   "texte": "≈ 1,55 KG",
+   "titre": [
+    "PERDU, LE DAUPHIN",
+    "FAIT MIEUX…"
+   ],
+   "dt": 3.2
+  },
+  {
+   "nom": "L'ÉLÉPHANT",
+   "fig": "elephant",
+   "g": 4783,
+   "texte": "≈ 4,8 KG",
+   "dt": 3.2
+  },
+  {
+   "nom": "LE CACHALOT",
+   "fig": "cachalot",
+   "g": 7800,
+   "texte": "7,8 KG !",
+   "titre": [
+    "RÉPONSE : C !",
+    "LE CACHALOT"
+   ],
+   "dt": 4.5
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "LE CACHALOT",
+   "texte": "LE PLUS GROS CERVEAU"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Qui a le plus gros cerveau ? (Ce n'est pas toi)",
+  "description": "Poids moyen du cerveau (Brain Facts and Figures, université de Washington) : rat 2 g, chat 30 g, lion 240 g, humain adulte 1,3 à 1,4 kg, grand dauphin 1,5 à 1,6 kg, éléphant 4,8 kg et cachalot 7,8 kg, le plus lourd de tous. Un gros cerveau ne veut pas dire plus intelligent : la taille du corps compte aussi. Ce sont des moyennes (estimations). Tu avais deviné ?",
+  "hashtags": [
+   "#animaux",
+   "#cerveau",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

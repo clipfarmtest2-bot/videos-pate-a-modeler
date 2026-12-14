@@ -1,0 +1,99 @@
+{
+ "id": "une-seconde",
+ "scene": "intro",
+ "base": "seconde",
+ "vitesse": 1.0,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE :",
+  "sq": "QU'EST-CE QUI ARRIVE LE PLUS<br>SOUVENT EN 1 SECONDE ?",
+  "c": [
+   "bebe",
+   "eclair",
+   "seisme"
+  ]
+ },
+ "legende": "EN 1 SECONDE SUR TERRE…",
+ "fond": [
+  "#1d3a5e",
+  "#20406a",
+  "#234674",
+  "#264c7e",
+  "#234674",
+  "#20406a"
+ ],
+ "objets": [
+  {
+   "nom": "LES TREMBLEMENTS DE TERRE",
+   "mode": "seisme",
+   "texte": "MOINS D'1",
+   "titre": [
+    "EN 1 SECONDE,",
+    "IL Y A…"
+   ]
+  },
+  {
+   "nom": "LES NAISSANCES",
+   "mode": "bebe",
+   "icones": 4,
+   "texte": "≈ 4 BÉBÉS",
+   "dt": 8.8
+  },
+  {
+   "nom": "LES ÉCLAIRS",
+   "mode": "eclair",
+   "icones": 40,
+   "texte": "≈ 40 ÉCLAIRS",
+   "titre": [
+    "RÉPONSE : B !",
+    "LES ÉCLAIRS"
+   ],
+   "dt": 3.6
+  },
+  {
+   "nom": "UNE ABEILLE",
+   "mode": "abeille",
+   "texte": "230 BATTEMENTS D'AILES",
+   "titre": [
+    "ET CE N'EST",
+    "PAS FINI…"
+   ],
+   "dt": 3.6
+  },
+  {
+   "nom": "LE SOLEIL",
+   "mode": "soleil",
+   "texte": "620 MILLIONS DE TONNES",
+   "titre": [
+    "LE SOLEIL FUSIONNE",
+    "SON HYDROGÈNE…"
+   ],
+   "dt": 4.5
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "EN 1 SECONDE",
+   "texte": "≈ 40 ÉCLAIRS, ≈ 4 BÉBÉS"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Que se passe-t-il en 1 seconde sur Terre ? Devine",
+  "description": "En 1 seconde : moins d'un tremblement de terre (plusieurs millions par an selon l'USGS, via IRIS), environ 4 naissances (132 millions de bébés en 2025, Our World in Data d'après l'ONU), environ 40 éclairs (NOAA ; entre 35 et 55 selon la saison d'après la NASA), 230 battements d'ailes pour une abeille en vol stationnaire (étude PNAS 2005, citée par l'université de Californie) et 620 millions de tonnes d'hydrogène fusionnées par le Soleil (National Geographic). Ce sont des moyennes (estimations). Tu avais deviné ?",
+  "hashtags": [
+   "#science",
+   "#planete",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

@@ -205,7 +205,10 @@
   "envergure des ailes (moineau ≈ 24 cm → albatros hurleur record 3,63 m → Quetzalcoatlus ≈ 11 m, fin : comme un petit avion)",
   "rotation des planètes, durée d'un tour sur soi-même (Jupiter 9,9 h → Vénus 243 jours à l'envers) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer",
   "histoire de l'univers ramenée à un marathon de 42 km (Big Bang → dinosaures ≈ 760 m → humains 92 cm → une vie 0,2 mm) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer",
-  "combien dans ton corps (dents 32 → os 206 → neurones 86 milliards → bactéries ≈ 40 000 milliards → atomes 7 suivi de 27 zéros) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer"
+  "combien dans ton corps (dents 32 → os 206 → neurones 86 milliards → bactéries ≈ 40 000 milliards → atomes 7 suivi de 27 zéros) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer",
+  "vitesse record des balles de sport (ping-pong 149 km/h → volant de badminton 565 km/h) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer",
+  "ce qui se passe en 1 seconde sur Terre (séismes, naissances ≈ 4, éclairs ≈ 40, abeille 230 battements, Soleil 620 millions de tonnes) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer",
+  "poids du cerveau des animaux (rat 2 g → cachalot 7,8 kg) — vidéo faite, publiée à la main par l'utilisateur, ne pas la programmer"
  ],
  "scenes_utilisees": [
   "barres v (piles de pièces) — argent",
@@ -243,7 +246,10 @@
   "ruban (un oiseau vu de face plane ailes déployées au-dessus d'un mètre ruban de couturière qui se déroule, pointillés aux bouts des ailes) — envergure",
   "toupie (chaque astre tourne comme une toupie à sa cadence, l'ancienne vacille et tombe ; aperçu du dernier dès la 1re seconde) — rotation des planètes (manuelle)",
   "marathon (route vers la ligne d'arrivée « aujourd'hui », le coureur reste en place, la route défile et la caméra zoome jusqu'au millimètre) — histoire de l'univers (manuelle)",
-  "boulier (une tige par chiffre, le boulier s'élargit jusqu'à 28 tiges) — corps humain (manuelle)"
+  "boulier (une tige par chiffre, le boulier s'élargit jusqu'à 28 tiges) — corps humain (manuelle)",
+  "radar (chaque balle traverse son terrain à sa vitesse relative, un radar flashe) + quiz A/B/C au début — balles (manuelle)",
+  "seconde (une seconde rejouée au ralenti : sablier qui coule, événements qui apparaissent sur la Terre) + quiz — 1 seconde (manuelle)",
+  "epicerie (cerveau pesé sur une balance de cuisine à aiguille, l'animal à côté) + quiz — cerveaux (manuelle)"
  ],
  "idees_en_reserve": []
 }
