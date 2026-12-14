@@ -2094,3 +2094,29 @@ SCENES.boulier={
   tag('');fleche(0);
  }
 };
+// ================= intro : écran d'accroche (2 à 3 s) posé par-dessus une scène existante (D.base), puis il glisse vers le haut =================
+SCENES.intro={
+ init(){this.B=SCENES[D.base];this.B.init.call(this.B);const I=D.intro,d=I.dur;
+  SONS.push({t:.02,s:'plop',big:.7,g:.7},{t:.05,s:'accord',g:.22},{t:d-.35,s:'whoosh',d:.4/V,fc:900,g:.35});
+  if(I.type=='face')SONS.push({t:.45,s:'plop',big:.8,g:.6},{t:.9,s:'pip',g:.3});
+  if(I.type=='quiz')for(let j=0;j<3;j++)SONS.push({t:.3+j*.35,s:'plop',big:.2,g:.45},{t:1.4+j*.35,s:'toc',f:900+j*200,g:.35});
+  if(I.type=='toi')SONS.push({t:1.15,s:'plop',big:.9,g:.7},{t:1.2,s:'pip',g:.3});
+  if(I.type=='choc')SONS.push({t:.5,s:'plop',big:.5,g:.55});},
+ build(L){this.B.build.call(this.B,L);const I=D.intro,F=TRN_F,fig=(k,w)=>`<div class="clay" style="width:${w}px;height:${w*200/240}px">${svgf('0 0 240 200',F[k])}</div>`;
+  const tx=(t,sz,col,sh)=>`<div class="ln" style="font-size:${sz}px;color:${col};text-shadow:0 ${sz/14}px 0 ${sh},0 ${sz/6}px ${sz/5}px rgba(0,0,0,.4);text-align:center;line-height:1.05">${t}</div>`;
+  const Y='#ffe08a',YS='#b8892b',W='#fff6e3',WS='#8c8168',R='#ff7d5c',RS='#a83f25';let h='';
+  if(I.type=='choc')h=`<div class="ib" data-y="330">${tx('22 MOIS',220,Y,YS)}</div><div class="ib" data-y="590" data-t=".5">${tx('DANS LE VENTRE ?!',100,W,WS)}</div><div class="ib" data-y="700" data-t=".2" data-b="1">${fig('elephant',900)}</div>`;
+  if(I.type=='face')h=`<div class="ib" data-y="300">${tx('33 FOIS PLUS<br>LONGTEMPS ?!',104,Y,YS)}</div><div class="ib" data-y="640" data-x="-270" data-b="1">${fig('souris',520)}</div><div class="ib" data-y="560" data-x="170" data-t=".45" data-b="1">${fig('elephant',660)}</div><div class="ib" data-y="830" data-t=".7"><div class="clay" style="width:150px;height:150px;border-radius:50%;background:#e0453a;display:flex;align-items:center;justify-content:center">${tx('VS',74,W,RS)}</div></div><div class="ib" data-y="1140" data-x="-270">${tx('20 JOURS',96,W,WS)}</div><div class="ib" data-y="1140" data-x="230" data-t=".45">${tx('22 MOIS',96,R,RS)}</div>`;
+  if(I.type=='quiz')h=`<div class="ib" data-y="320">${tx('DEVINE LE RECORD :',92,Y,YS)}</div><div class="ib" data-y="430">${tx('QUI RESTE LE PLUS LONGTEMPS<br>DANS LE VENTRE ?',62,W,WS)}</div>`+['girafe','baleine','elephant'].map((k,j)=>`<div class="ib" data-y="${600+j*250}" data-x="-40" data-t="${.3+j*.35}" data-b="1"><div style="display:flex;align-items:center;gap:30px"><div class="clay" style="width:110px;height:110px;border-radius:24px;background:${['#2f80da','#4fb56c','#e0453a'][j]};display:flex;align-items:center;justify-content:center">${tx('ABC'[j],80,W,'#22222e')}</div>${fig(k,330)}</div></div>`).join('')+`<div class="ib" data-y="1380" data-t="1.3">${tx('RÉPONSE À LA FIN…',72,R,RS)}</div>`;
+  if(I.type=='toi')h=`<div class="ib" data-y="300">${tx('TOI : 9 MOIS<br>DANS LE VENTRE…',96,W,WS)}</div><div class="ib" data-y="640" data-x="-240" data-b="1">${fig('bebe',560)}</div><div class="ib" data-y="560" data-x="210" data-t="1.1" data-d="1" data-b="1">${fig('elephant',720)}</div><div class="ib" data-y="1170" data-t="1.25">${tx('LUI : 22 MOIS ?!',110,R,RS)}</div>`;
+  const st=document.getElementById('stage'),ov=document.createElement('div');ov.id='ito';ov.style.cssText=`position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(${D.fond[0]},${D.fond[2]})`;ov.innerHTML=h;st.appendChild(ov);
+  this.ov=ov;this.it=[...ov.querySelectorAll('.ib')].map(e=>{e.style.position='absolute';e.style.left='0';e.style.top='0';return {e,y:+e.dataset.y,x:+(e.dataset.x||0),t:+(e.dataset.t||0),b:!!e.dataset.b,d:!!e.dataset.d};});},
+ draw(t,bi,ev){this.B.draw.call(this.B,t,bi,ev);const d=D.intro.dur,on=t<d&&!RB;
+  E.title.style.visibility=E.label.style.visibility=on&&t<d-.35?'hidden':'visible';
+  if(!on){this.ov.style.display='none';return;}
+  this.ov.style.display='block';const q=cl((t-(d-.35))/.35);this.ov.style.transform=`translate(0,${-1920*q*q}px)`;
+  this.it.forEach((o,j)=>{const u=t-o.t;if(u<0){o.e.style.visibility='hidden';return;}o.e.style.visibility='visible';const w=o.e.offsetWidth;
+   let dy=0,sc=1+.12*Math.exp(-u*10)*Math.cos(u*22);if(o.d){const f=cl(u/.18);dy=-(1-f*f)*1400;sc=f<1?1:sc;}
+   const [sx,sy]=o.b&&!o.d?ecrase(u):o.d&&u>=.18?ecrase(u-.18):[1,1];
+   o.e.style.transformOrigin='50% 100%';o.e.style.transform=`translate(${540+o.x-w/2+jit(bi,700+j,1.2)}px,${o.y+dy+jit(bi,720+j,1.2)}px) scale(${(o.b||o.d?sx:sc).toFixed(3)},${(o.b||o.d?sy:sc).toFixed(3)})`;});}
+};
