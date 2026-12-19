@@ -1,3 +1,4 @@
 kit/build/
 kit/out/
 kit/node_modules/
+kit/package-lock.json
