@@ -1,0 +1,26 @@
+{
+ "id": "mini-animaux",
+ "scene": "cadeau",
+ "legende": "LES PLUS PETITS DU MONDE (RECORDS)",
+ "fond": ["#4a1824", "#4c1a28", "#4e1c2c", "#501e30", "#522034", "#542238"],
+ "objets": [
+  {"nom": "LA GRENOUILLE PUCE", "fig": "grenouille", "mm": 7.1, "aff": {"n": 7.1, "dec": 1, "suf": " MM"}, "titre": ["PLUS PETITE", "QU'UN CENTIME !"]},
+  {"nom": "LE POISSON PAEDOCYPRIS", "fig": "poisson", "mm": 7.9, "aff": {"n": 7.9, "dec": 1, "suf": " MM"}, "dt": 2.0},
+  {"nom": "LE NANO-CAMÉLÉON", "fig": "cameleon", "mm": 13.5, "aff": {"n": 13.5, "dec": 1, "suf": " MM (CORPS)"}, "dt": 2.0},
+  {"nom": "L'HIPPOCAMPE PYGMÉE", "fig": "hippocampe", "mm": 13.8, "aff": {"n": 13.8, "dec": 1, "suf": " MM"}, "dt": 2.0, "titre": ["ET ENCORE", "D'AUTRES CADEAUX…"]},
+  {"nom": "LA CHAUVE-SOURIS BOURDON", "fig": "chauvesouris", "mm": 30, "aff": {"n": 3, "pre": "≈ ", "suf": " CM"}, "dt": 2.9},
+  {"nom": "LA MUSARAIGNE ÉTRUSQUE", "fig": "musaraigne", "mm": 45, "texte": "≈ 4 À 5 CM", "dt": 2.9},
+  {"nom": "LE COLIBRI D'HÉLÈNE", "fig": "colibri", "mm": 57, "aff": {"n": 5.7, "dec": 1, "suf": " CM"}, "dt": 2.9},
+  {"nom": "LE MICROCÈBE", "fig": "microcebe", "mm": 90, "aff": {"n": 9, "pre": "≈ ", "suf": " CM (SANS LA QUEUE)"}, "dt": 2.9, "titre": ["LE PLUS PETIT", "PRIMATE !"]},
+  {"nom": "LE SERPENT-FIL", "fig": "serpent", "mm": 100, "aff": {"n": 10, "pre": "≈ ", "suf": " CM"}, "dt": 3.8}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["ET LA PLUS", "PETITE DE TOUS…"], "nom": "LA GRENOUILLE PUCE", "texte": "PLUS PETITE QU'UN CENTIME !"}
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "Les plus petits animaux du monde, en cadeaux !",
+  "description": "Joyeux Noël ! Les records de petite taille : grenouille puce du Brésil 7,1 mm en moyenne chez les mâles (Guinness World Records, 2024), poisson Paedocypris 7,9 mm (Guinness World Records), nano-caméléon 13,5 mm sans la queue, 22 mm avec (Guinness World Records, SNSB), hippocampe pygmée de Satomi 13,8 mm (Guinness World Records), chauve-souris bourdon 29 à 33 mm (Guinness World Records), musaraigne étrusque 3,6 à 5,3 cm sans la queue, le mammifère le plus léger (Guinness World Records), colibri d'Hélène 5,7 cm bec compris (Guinness World Records), microcèbe de Madame Berthe 9 à 9,5 cm sans la queue, le plus petit primate (Guinness World Records) et serpent-fil de la Barbade ≈ 10 cm (Guinness World Records, Mongabay). La pièce de 1 centime mesure 16,25 mm (BCE). Tailles moyennes ou minimales selon les espèces (estimations). Lequel tu voudrais trouver sous le sapin ?",
+  "hashtags": ["#noel", "#animaux", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

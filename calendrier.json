@@ -191,6 +191,12 @@
    "heure": "18:00",
    "id": "dechets-mer",
    "titre": "450 ans pour une bouteille en plastique ?!"
+  },
+  {
+   "date": "2026-12-25",
+   "heure": "18:00",
+   "id": "mini-animaux",
+   "titre": "Les plus petits animaux du monde, en cadeaux !"
   }
  ],
  "sujets_traites": [
@@ -236,7 +242,8 @@
   "durée du jour le 21 décembre selon la latitude (Tromsø 0 h, nuit polaire → pôle Sud 24 h ; Paris ≈ 8 h 16)",
   "dominos de plus en plus grands, ×1,5 à chaque fois (5 mm → toi au 16e → tour Eiffel au 29e → Lune au 63e)",
   "taille des yeux des animaux (tarsier 16 mm → humain ≈ 24 mm → baleine bleue ≈ 10,9 cm → calmar colossal ≈ 27 cm, fin : ballon de basket)",
-  "temps de décomposition des déchets dans la mer (journal ≈ 6 semaines → fil de pêche 600 ans, fin : verre ≈ 1 million d'années)"
+  "temps de décomposition des déchets dans la mer (journal ≈ 6 semaines → fil de pêche 600 ans, fin : verre ≈ 1 million d'années)",
+  "plus petits animaux du monde (grenouille puce 7,1 mm → serpent-fil ≈ 10 cm, pièce de 1 centime pour l'échelle, fin : plus petite qu'un centime)"
  ],
  "scenes_utilisees": [
   "barres v (piles de pièces) — argent",
@@ -281,7 +288,8 @@
   "globe (épingle qui descend du nord au sud sur un globe éclairé par le Soleil, le cercle de latitude s'allume selon la durée du jour, icône de la ville) — solstice",
   "dominos (chaîne de dominos ×1,5 qui tombe, la caméra recule, l'objet comparé à côté du domino debout ; retour en arrière à la fin) — dominos",
   "yeux (dans le noir des yeux s'ouvrent, un projecteur dévoile l'animal, son œil vole sur une étagère à l'échelle) — yeux",
-  "souche (un déchet tombe à côté d'une souche, les cernes s'ajoutent, 1 cerne = 1 an, le déchet vieillit puis s'émiette) — déchets"
+  "souche (un déchet tombe à côté d'une souche, les cernes s'ajoutent, 1 cerne = 1 an, le déchet vieillit puis s'émiette) — déchets",
+  "cadeau (paquet cadeau qui tombe, couvercle qui s'envole, mini-animal qui sort ; pièce de 1 centime à l'échelle) — mini-animaux"
  ],
  "idees_en_reserve": []
 }
