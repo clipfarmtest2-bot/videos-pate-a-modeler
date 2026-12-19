@@ -1,0 +1,119 @@
+{
+ "id": "dechets-mer",
+ "scene": "souche",
+ "legende": "DANS LA MER • 1 CERNE D'ARBRE = 1 AN",
+ "fond": [
+  "#9fd6f2",
+  "#a3d3ec",
+  "#a8d0e4",
+  "#aecbdb",
+  "#b5c6d1",
+  "#bcc1c7"
+ ],
+ "finFig": "verre",
+ "finAns": 1000000,
+ "objets": [
+  {
+   "nom": "LE JOURNAL",
+   "fig": "journal",
+   "ans": 0.1154,
+   "texte": "≈ 6 SEMAINES",
+   "titre": [
+    "450 ANS POUR",
+    "UNE BOUTEILLE ?!"
+   ]
+  },
+  {
+   "nom": "LE TROGNON DE POMME",
+   "fig": "pomme",
+   "ans": 0.1667,
+   "texte": "≈ 2 MOIS",
+   "dt": 1.8
+  },
+  {
+   "nom": "LA BRIQUE EN CARTON",
+   "fig": "brique",
+   "ans": 0.25,
+   "texte": "≈ 3 MOIS",
+   "dt": 1.9
+  },
+  {
+   "nom": "LA CHAUSSETTE EN LAINE",
+   "fig": "chaussette",
+   "ans": 5,
+   "texte": "1 À 5 ANS",
+   "dt": 2.0,
+   "titre": [
+    "ET ÇA DURE DE",
+    "PLUS EN PLUS…"
+   ]
+  },
+  {
+   "nom": "LE SAC EN PLASTIQUE",
+   "fig": "sac",
+   "ans": 20,
+   "texte": "JUSQU'À 20 ANS",
+   "dt": 3.0
+  },
+  {
+   "nom": "LE GOBELET EN POLYSTYRÈNE",
+   "fig": "gobelet",
+   "ans": 50,
+   "texte": "≈ 50 ANS",
+   "dt": 3.0
+  },
+  {
+   "nom": "LA CANETTE EN ALU",
+   "fig": "canette",
+   "ans": 200,
+   "texte": "≈ 200 ANS",
+   "dt": 3.1,
+   "titre": [
+    "ON PASSE",
+    "AUX SIÈCLES…"
+   ]
+  },
+  {
+   "nom": "LA BOUTEILLE EN PLASTIQUE",
+   "fig": "bouteille",
+   "ans": 450,
+   "texte": "≈ 450 ANS",
+   "dt": 3.1
+  },
+  {
+   "nom": "LE FIL DE PÊCHE",
+   "fig": "fil",
+   "ans": 600,
+   "texte": "JUSQU'À 600 ANS",
+   "dt": 3.8,
+   "titre": [
+    "ET LE PIRE",
+    "EN PLASTIQUE…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.6,
+   "titre": [
+    "ET LE VERRE ?",
+    "ENCORE PLUS…"
+   ],
+   "nom": "LA BOUTEILLE EN VERRE",
+   "texte": "≈ 1 MILLION D'ANNÉES !"
+  }
+ ],
+ "queue": 2.8,
+ "publication": {
+  "titre": "450 ans pour une bouteille en plastique ?!",
+  "description": "Temps estimé pour qu'un déchet se décompose dans la mer : journal ≈ 6 semaines, trognon de pomme ≈ 2 mois, brique en carton ciré ≈ 3 mois, chaussette en laine 1 à 5 ans, sac en plastique 10 à 20 ans, gobelet en polystyrène ≈ 50 ans, canette en aluminium ≈ 200 ans, bouteille en plastique ≈ 450 ans, fil de pêche jusqu'à 600 ans, bouteille en verre ≈ 1 million d'années (tableau de Natural Resources Wales ; chiffres de la NOAA et de Woods Hole Sea Grant repris par le Forum économique mondial). Ce sont des estimations : la NOAA rappelle qu'on ne sait pas exactement combien de temps il faut, et que le plastique peut rester dans l'océan pendant une durée indéterminée. Les cernes d'arbre servent juste à compter les années. Lequel t'a le plus surpris ?",
+  "hashtags": [
+   "#planete",
+   "#recyclage",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}
