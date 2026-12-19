@@ -1,0 +1,26 @@
+{
+ "id": "dominos-geants",
+ "scene": "dominos",
+ "legende": "CHAQUE DOMINO EST 1,5 FOIS PLUS GRAND",
+ "fond": ["#a6dcff", "#a6dcff", "#a6dcff", "#9cc8f0", "#5d6fb0", "#1d2350", "#0c0f2a"],
+ "objets": [
+  {"nom": "LE 1ER DOMINO", "fig": "domino", "n": 1, "hm": 0.005, "aff": {"n": 5, "suf": " MM"}, "titre": ["DE 5 MM", "À LA LUNE ?!"]},
+  {"nom": "PLUS GRAND QUE TOI", "fig": "toi", "n": 16, "hm": 1.7, "dt": 1.5},
+  {"nom": "UNE GIRAFE", "fig": "girafe", "n": 19, "hm": 5.5, "dt": 1.8},
+  {"nom": "LA STATUE DE LA LIBERTÉ", "fig": "statue", "n": 26, "hm": 93, "dt": 2.0, "titre": ["ON CONTINUE", "LA CHAÎNE…"]},
+  {"nom": "LA TOUR EIFFEL", "fig": "eiffel", "n": 29, "hm": 330, "dt": 2.8},
+  {"nom": "LA BURJ KHALIFA", "fig": "burj", "n": 31, "hm": 828, "dt": 2.7},
+  {"nom": "L'EVEREST", "fig": "everest", "n": 37, "hm": 8849, "dt": 2.9, "titre": ["PLUS HAUT QUE", "LES MONTAGNES !"]},
+  {"nom": "LA STATION SPATIALE", "fig": "iss", "n": 46, "alt": 400000, "dt": 3.1, "titre": ["ET JUSQU'À", "L'ESPACE…"]},
+  {"nom": "LA LUNE", "fig": "lune", "n": 63, "alt": 384400000, "dt": 3.8}
+ ],
+ "fin": [
+  {"dt": 4.4, "titre": ["ET TOUT ÇA", "GRÂCE AU…"], "nom": "1ER DOMINO", "texte": "DE 5 MM !"}
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Combien de dominos pour atteindre la Lune ?",
+  "description": "Un domino peut en renverser un autre environ 1,5 fois plus grand que lui (le physicien Lorne Whitehead l'a montré en 1983, American Journal of Physics ; démonstration de Stephen Morris, université de Toronto, citée par le Smithsonian). En partant d'un domino de 5 mm et en multipliant la taille par 1,5 à chaque fois, le 16e domino mesure ≈ 2,2 m, le 19e ≈ 7,4 m (une girafe : jusqu'à ≈ 5,8 m), le 26e ≈ 126 m (statue de la Liberté : 93 m, NPS), le 29e ≈ 426 m (tour Eiffel : 330 m), le 31e ≈ 959 m (Burj Khalifa : 828 m, CTBUH), le 37e ≈ 10,9 km (Everest : 8 849 m), le 46e ≈ 420 km (la Station spatiale internationale vole à ≈ 400 km, ESA) et le 63e ≈ 414 000 km, plus loin que la Lune (384 400 km en moyenne, NASA). C'est un calcul théorique (estimation) : personne n'a jamais construit de tels dominos ! Tu en aurais aligné combien ?",
+  "hashtags": ["#domino", "#physique", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
