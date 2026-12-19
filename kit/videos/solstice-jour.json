@@ -1,0 +1,142 @@
+{
+ "id": "solstice-jour",
+ "scene": "globe",
+ "legende": "LE 21 DÉCEMBRE : DURÉE DU JOUR",
+ "fond": [
+  "#141a40",
+  "#161d45",
+  "#18204a",
+  "#1a2350",
+  "#1c2656",
+  "#1e295c"
+ ],
+ "objets": [
+  {
+   "nom": "TROMSØ (NORVÈGE)",
+   "fig": "renne",
+   "lat": 69.65,
+   "h": 0,
+   "texte": "0 H : NUIT POLAIRE",
+   "titre": [
+    "LE 21 DÉCEMBRE,",
+    "ICI : 0 H DE JOUR !"
+   ]
+  },
+  {
+   "nom": "REYKJAVIK",
+   "fig": "geyser",
+   "lat": 64.15,
+   "h": 4.12,
+   "texte": "≈ 4 H 07 DE JOUR",
+   "dt": 1.6
+  },
+  {
+   "nom": "OSLO",
+   "fig": "maison",
+   "lat": 59.91,
+   "h": 5.97,
+   "texte": "≈ 5 H 58 DE JOUR",
+   "dt": 1.8
+  },
+  {
+   "nom": "PARIS",
+   "fig": "eiffel",
+   "lat": 48.86,
+   "h": 8.27,
+   "texte": "≈ 8 H 16 DE JOUR",
+   "dt": 2.0,
+   "titre": [
+    "ET À PARIS ?",
+    "LE PLUS COURT !"
+   ]
+  },
+  {
+   "nom": "MARSEILLE",
+   "fig": "bateau",
+   "lat": 43.3,
+   "h": 9.0,
+   "texte": "≈ 9 H DE JOUR",
+   "dt": 2.9,
+   "titre": [
+    "PLUS ON VA",
+    "VERS LE SUD…"
+   ]
+  },
+  {
+   "nom": "DAKAR (SÉNÉGAL)",
+   "fig": "baobab",
+   "lat": 14.69,
+   "h": 11.25,
+   "texte": "≈ 11 H 15 DE JOUR",
+   "dt": 2.9
+  },
+  {
+   "nom": "QUITO (ÉQUATEUR)",
+   "fig": "volcan",
+   "lat": -0.18,
+   "h": 12.13,
+   "texte": "≈ 12 H 08 DE JOUR",
+   "dt": 2.9,
+   "titre": [
+    "SUR L'ÉQUATEUR,",
+    "C'EST MOITIÉ-MOITIÉ"
+   ]
+  },
+  {
+   "nom": "LE CAP (AFR. DU SUD)",
+   "fig": "table",
+   "lat": -33.92,
+   "h": 14.47,
+   "texte": "≈ 14 H 28 DE JOUR",
+   "dt": 3.0,
+   "titre": [
+    "DE L'AUTRE CÔTÉ,",
+    "C'EST L'ÉTÉ !"
+   ]
+  },
+  {
+   "nom": "USHUAÏA (ARGENTINE)",
+   "fig": "phare",
+   "lat": -54.8,
+   "h": 17.33,
+   "texte": "≈ 17 H 20 DE JOUR",
+   "dt": 3.0
+  },
+  {
+   "nom": "LE PÔLE SUD",
+   "fig": "manchot",
+   "lat": -90,
+   "h": 24,
+   "texte": "24 H DE JOUR !",
+   "dt": 3.8,
+   "titre": [
+    "ET TOUT",
+    "EN BAS…"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.4,
+   "titre": [
+    "ET DÈS DEMAIN,",
+    "CHEZ NOUS…"
+   ],
+   "nom": "LES JOURS",
+   "texte": "RALLONGENT !"
+  }
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Le 21 décembre, ici il n'y a pas de jour du tout !",
+  "description": "Le 21 décembre 2026, jour du solstice d'hiver (à 21 h 50, heure de Paris), du lever au coucher du Soleil : Tromsø 0 h, c'est la nuit polaire de fin novembre à mi-janvier (Visit Norway), Reykjavik ≈ 4 h 07 (timeanddate), Oslo ≈ 5 h 58, Paris ≈ 8 h 16, Marseille ≈ 9 h, Dakar ≈ 11 h 15, Quito ≈ 12 h 08, Le Cap ≈ 14 h 28, Ushuaïa ≈ 17 h 20 (sunrisesunset.io, sunrise-sunset.org, Weather Spark) et 24 h au pôle Sud, où le Soleil ne se couche pas en été austral (Australian Antarctic Division). Durées arrondies à quelques minutes près selon les sites (estimations). Le dessin du globe est simplifié. Et chez toi, le Soleil se lève à quelle heure ?",
+  "hashtags": [
+   "#solstice",
+   "#hiver",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}
