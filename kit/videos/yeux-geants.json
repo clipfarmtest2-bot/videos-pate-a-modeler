@@ -1,0 +1,26 @@
+{
+ "id": "yeux-geants",
+ "scene": "yeux",
+ "legende": "LA TAILLE DE L'ŒIL (À LA MÊME ÉCHELLE)",
+ "fond": ["#0d0e1f", "#0e1022", "#0f1125", "#101228", "#11142b", "#12162e"],
+ "ballon": 240,
+ "objets": [
+  {"nom": "LE TARSIER", "fig": "tarse", "mm": 16, "aff": {"n": 16, "suf": " MM"}, "titre": ["UN ŒIL GROS", "COMME UN BALLON ?!"]},
+  {"nom": "TOI", "fig": "humain", "mm": 24, "aff": {"n": 24, "pre": "≈ ", "suf": " MM"}, "dt": 2.0},
+  {"nom": "LE CHEVAL", "fig": "cheval", "mm": 34, "aff": {"n": 34, "pre": "≈ ", "suf": " MM"}, "dt": 2.0},
+  {"nom": "L'AUTRUCHE", "fig": "autruche", "mm": 50, "aff": {"n": 5, "pre": "JUSQU'À ", "suf": " CM"}, "dt": 2.0, "titre": ["LE RECORD", "SUR TERRE !"]},
+  {"nom": "L'ESPADON", "fig": "espadon", "mm": 90, "aff": {"n": 9, "pre": "≈ ", "suf": " CM"}, "dt": 3.3, "titre": ["ET DANS", "LA MER…"]},
+  {"nom": "LE REQUIN-RENARD", "fig": "requin", "mm": 100, "aff": {"n": 10, "pre": "PLUS DE ", "suf": " CM"}, "dt": 3.3},
+  {"nom": "LA BALEINE BLEUE", "fig": "baleine", "mm": 109, "aff": {"n": 10.9, "dec": 1, "pre": "≈ ", "suf": " CM"}, "dt": 3.3},
+  {"nom": "LE CALMAR COLOSSAL", "fig": "calmar", "mm": 270, "aff": {"n": 27, "pre": "≈ ", "suf": " CM"}, "dt": 3.8, "titre": ["ET LE RECORD", "ABSOLU…"]}
+ ],
+ "fin": [
+  {"dt": 4.6, "titre": ["SON ŒIL EST", "GROS COMME…"], "nom": "LE CALMAR COLOSSAL", "texte": "UN BALLON DE BASKET !"}
+ ],
+ "queue": 3.0,
+ "publication": {
+  "titre": "Un œil gros comme un ballon ? Le record va te surprendre",
+  "description": "Diamètre de l'œil : tarsier des Philippines 16 mm, des yeux énormes pour sa taille (Guinness World Records), humain ≈ 24 mm (BioNumbers, Harvard), cheval ≈ 34 mm et autruche jusqu'à 5 cm, le plus gros œil d'un animal terrestre (Guinness World Records), espadon ≈ 9 cm, requin-renard à gros yeux plus de 10 cm, baleine bleue ≈ 10,9 cm, le plus gros œil d'un vertébré vivant (Guinness World Records), et calmar colossal ≈ 27 cm, le plus gros œil du monde, de la taille d'un ballon de basket (musée Te Papa, Guinness World Records, National Geographic). Mesures moyennes ou maximales selon les espèces (estimations). Tu savais que tes yeux faisaient 2,4 cm ?",
+  "hashtags": ["#animaux", "#yeux", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
