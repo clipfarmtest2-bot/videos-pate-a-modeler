@@ -2649,3 +2649,126 @@ SCENES.cadeau={
   if(cw>150)tag('1 CENTIME',Math.min(1000,cX),TY-ch*.78-70,bi);else tag(cw>6?'1 CENTIME':'',cX+cw/2+120,TY-60,bi);fleche(0);
  }
 };
+// ================= scène 44 : piste (une descente enneigée vue de côté ; le décor défile à la vraie vitesse relative, compteur à aiguille) =================
+const PIS_F={   // cadre 0 0 240 160, tourné vers la droite, posé en bas (y = 160)
+ flocon:`<g transform="translate(120 80)">${[0,1,2,3,4,5].map(j=>`<g transform="rotate(${j*60})"><path d="M0 0V-66" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/><path d="M0 -40l-16-14M0 -40l16-14M0 -58l-10-9M0 -58l10-9" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/></g>`).join('')}<circle r="14" fill="#dff4ff"/></g>`,
+ chien:`<path d="M6 150h84l10-30" stroke="#8a5a33" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="10" y="112" width="70" height="30" rx="8" fill="#c4362c"/><path d="M84 126L132 118" stroke="#3b3550" stroke-width="4"/><path d="M148 130l-12 28M164 130l6 28M196 128l-14 30M210 126l10 30" stroke="#8a8f99" stroke-width="9" stroke-linecap="round"/><ellipse cx="178" cy="116" rx="40" ry="20" fill="#9aa2b0"/><ellipse cx="180" cy="126" rx="28" ry="10" fill="#f2f2ee"/><path d="M140 108q-16-14-12-30" stroke="#9aa2b0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="218" cy="98" r="18" fill="#9aa2b0"/><path d="M210 82l4-16 10 12zM222 82l8-14 4 16z" fill="#7b8391"/><ellipse cx="234" cy="104" rx="10" ry="7" fill="#f2f2ee"/><circle cx="240" cy="102" r="4" fill="${NOIR}"/><circle cx="222" cy="94" r="3" fill="#7fd4ff"/><path d="M146 112q-6 4-8 10" stroke="#e0453a" stroke-width="5"/>`,
+ patineur:`<path d="M30 158h70M150 158h70" stroke="#b9c0cc" stroke-width="6" stroke-linecap="round"/><path d="M60 150L104 112M190 150L150 112" stroke="#2f80da" stroke-width="16" stroke-linecap="round"/><path d="M48 154h28M180 154h28" stroke="#22222e" stroke-width="10" stroke-linecap="round"/><path d="M96 116Q130 84 176 92" stroke="#2f80da" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M110 94L60 104" stroke="#2f80da" stroke-width="12" stroke-linecap="round"/><circle cx="196" cy="86" r="20" fill="#f2c29b"/><path d="M178 80q6-18 24-16q14 2 14 14z" fill="#e0453a"/><circle cx="204" cy="84" r="3" fill="${NOIR}"/>`,
+ renne:`<path d="M200 70q-6-30 10-46M200 70q16-22 34-24M208 44q10-6 16-18M196 66q-20-20-16-44M190 44q-12-4-14-14" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 120l-34 34M86 124l-6 34M148 122l26 34M162 118l44 26" stroke="#7a5232" stroke-width="12" stroke-linecap="round"/><ellipse cx="116" cy="108" rx="64" ry="30" fill="#a8744a"/><ellipse cx="112" cy="120" rx="44" ry="12" fill="#e9d5b0"/><path d="M166 98q20-16 26-34" stroke="#a8744a" stroke-width="24" stroke-linecap="round" fill="none"/><ellipse cx="204" cy="72" rx="24" ry="16" fill="#a8744a"/><ellipse cx="222" cy="78" rx="12" ry="9" fill="#e9d5b0"/><circle cx="232" cy="76" r="6" fill="#e0453a"/><circle cx="204" cy="66" r="4" fill="${NOIR}"/><path d="M52 100q-16-6-20 4" stroke="#e9d5b0" stroke-width="10" stroke-linecap="round"/>`,
+ luge:`<path d="M20 150h170q30 0 40-16" stroke="#b9c0cc" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="40" y="124" width="140" height="18" rx="8" fill="#e0453a"/><path d="M60 128Q130 104 210 112" stroke="#ffd23d" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M206 112h24" stroke="#22222e" stroke-width="12" stroke-linecap="round"/><circle cx="52" cy="112" r="20" fill="#2f80da"/><rect x="34" y="106" width="22" height="12" rx="5" fill="#7fd4ff"/><path d="M90 112l-26 18" stroke="#ffd23d" stroke-width="9" stroke-linecap="round"/>`,
+ descente:`<path d="M10 154h200q20 0 28-10" stroke="#e0453a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M94 150L120 116M140 150L124 116" stroke="#3b3550" stroke-width="16" stroke-linecap="round"/><path d="M84 150h26M130 150h26" stroke="#22222e" stroke-width="12" stroke-linecap="round"/><path d="M110 112Q130 76 178 86" stroke="#2f9f5e" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M150 92L104 110L60 140" stroke="#8a8f99" stroke-width="5" stroke-linecap="round"/><circle cx="192" cy="90" r="20" fill="#ffd23d"/><rect x="194" y="84" width="18" height="10" rx="4" fill="#ff7a6a"/>`,
+ snowboard:`<path d="M30 154q10 6 160 0q20-2 24-10" stroke="#8a5bd0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 150L108 104M150 150L126 104" stroke="#3b3550" stroke-width="18" stroke-linecap="round"/><path d="M116 104Q112 70 130 50" stroke="#ff8a1e" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M118 70L70 84M132 66L180 60" stroke="#ff8a1e" stroke-width="11" stroke-linecap="round"/><circle cx="138" cy="34" r="20" fill="#f2c29b"/><path d="M118 32q2-22 22-22q18 0 20 20z" fill="#3b3550"/><rect x="138" y="28" width="22" height="9" rx="4" fill="#7fd4ff"/>`,
+ vtt:`<circle cx="60" cy="128" r="30" fill="none" stroke="#22222e" stroke-width="9"/><circle cx="180" cy="128" r="30" fill="none" stroke="#22222e" stroke-width="9"/><path d="M60 128L102 92H160L180 128M102 92L120 128L160 92M150 76l10 16" stroke="#e0453a" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M114 84Q132 46 168 52" stroke="#2f80da" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M120 86L118 124M160 58L154 82" stroke="#2f80da" stroke-width="11" stroke-linecap="round"/><path d="M168 40q20-6 36 8q-18 10-38 2z" fill="#ffd23d"/><circle cx="174" cy="46" r="14" fill="#ffd23d"/>`,
+ kl:`<path d="M0 154h226q12 0 14-8" stroke="#ffd23d" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M88 150L118 128M138 150L124 128" stroke="#e0453a" stroke-width="16" stroke-linecap="round"/><path d="M90 126l-22-6v16z" fill="#c4362c"/><path d="M80 150h26M128 150h26" stroke="#22222e" stroke-width="12" stroke-linecap="round"/><path d="M112 124Q140 100 190 112" stroke="#e0453a" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M200 96q34 4 38 20q-20 10-44 4z" fill="#ffffff"/><path d="M196 100q-18 0-20 14q14 8 30 4z" fill="#ffffff"/><rect x="208" y="104" width="20" height="8" rx="3" fill="#2f80da"/><path d="M150 112L100 114" stroke="#8a8f99" stroke-width="5" stroke-linecap="round"/>`,
+};
+const PIS_SAPIN=`<rect x="44" y="150" width="12" height="30" fill="#6e4526"/><path d="M50 10L90 80H70L96 130H72L100 160H0L28 130H4L30 80H10Z" fill="#2f7a4a"/><path d="M50 10L66 38H34ZM30 80q20 10 40 0M22 128q28 12 56 0" stroke="#ffffff" stroke-width="7" fill="#ffffff" stroke-linecap="round" opacity=".9"/>`;
+SCENES.piste={
+ XC:430,GY:960,AN:-9,K:8,VMAX:260,
+ init(){this.A=rythme();const d=D.intro?D.intro.dur:0;this.d0=d;
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.5*a:0,{cs:i?t0+.5*a:-9,dur:.5,...(o.aff||{})});
+   if(i)SONS.push({t:t0,s:'whoosh',d:.35*a/V,fc:700+3*O[i-1].v,g:.3},{t:t0+.3*a,s:'zip',d:.55*a/V,f:200+3*o.v,g:.28},{t:t0+.88*a,s:'pip',g:.2},{t:t0+.9*a,s:'note',k:i,g:.24});
+   const tA=i?t0+.45*a:d,tB=i<N-1?T[i+1]:(FT.length?FT[0]:TR),per=Math.max(.18,1.6-o.v/170);if(o.v>30)for(let tt=tA;tt<tB-.2;tt+=per)SONS.push({t:tt,s:'whoosh',d:Math.min(.5,per*.8)/V,fc:400+4*o.v,g:.08+.0006*o.v});});
+  // position du décor (intégrale de la vitesse), précalculée tous les 1/100 s
+  const P=this.P=[0],dt=.01;let x=0;for(let j=1;j*dt<=LT+.05;j++){x+=this.K*this.vit((j-.5)*dt)*dt;P[j]=x;}},
+ vit(t){if(RB)return lerp(O[N-1].v,O[0].v,eio(cl(RP/.7)));const fin=FT.length&&t>=FT[0];if(fin)return O[N-1].v;
+  const {k,a,v}=sortie(t,this.A);if(!k)return O[0].v;return lerp(O[k-1].v,O[k].v,eio(cl((v-.3*a)/(.55*a))));},
+ pos(t){const j=t/.01,i=Math.min(this.P.length-2,Math.floor(j));return lerp(this.P[i],this.P[i+1],j-i);},
+ etat(t){if(RB)return {cur:N-1,prev:-1};if(FT.length&&t>=FT[0])return {cur:N-1,prev:-1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {cur:0,prev:-1};return {cur:k,prev:k-1,q:eio(cl(v/(.4*a))),pq:cl(v/(.35*a))};},
+ build(L){const GY=this.GY;let h=`<div id="pmo" style="left:0;top:560px;width:3240px;height:420px"><svg viewBox="0 0 3240 420" width="3240" height="420" style="display:block">${[0,1,2].map(r=>`<path d="M${r*1080} 420L${r*1080+160} 140L${r*1080+300} 260L${r*1080+470} 60L${r*1080+680} 300L${r*1080+840} 170L${r*1080+1080} 420Z" fill="#3e5590"/><path d="M${r*1080+470} 60l-56 70 30-6 26 26 24-30 34 10z" fill="#ffffff"/><path d="M${r*1080+160} 140l-30 44 24-4 14 14 20-20z" fill="#ffffff"/>`).join('')}</svg></div>`;
+  h+=`<div id="pwo" class="full" style="transform-origin:540px ${GY}px;transform:rotate(${-this.AN}deg)"><div class="clay" style="left:-600px;top:${GY}px;width:2400px;height:1400px;background:#6f8fc4;border-radius:20px"></div><div class="clay" style="left:-600px;top:${GY-10}px;width:2400px;height:34px;border-radius:17px;background:#e6eff9"></div>`;
+  for(let j=0;j<9;j++)h+=`<div class="clay psa" style="width:${130+rnd(j,61)*80}px;height:${(130+rnd(j,61)*80)*1.8}px">${svgf('0 0 100 180',PIS_SAPIN)}</div>`;
+  for(let j=0;j<7;j++)h+=`<div class="pli" style="height:7px;border-radius:4px;background:rgba(255,255,255,.85)"></div>`;
+  O.forEach((o,i)=>h+=`<div id="pob${i}" class="clay" style="display:none;width:470px;height:313px">${svgf('0 0 240 160',PIS_F[o.fig])}</div>`);
+  for(let j=0;j<12;j++)h+=`<div class="ptr" style="height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9))"></div>`;
+  h+=`</div>`;
+  for(let j=0;j<26;j++){const r=6+rnd(j,71)*10;h+=`<div class="star pfl" style="width:${r}px;height:${r}px;background:#ffffff"></div>`;}
+  // compteur de vitesse
+  let tk='';for(let j=0;j<=13;j++){const a=(-120+240*j/13)*Math.PI/180,maj=j%2==0;tk+=`<path d="M${(150+(maj?100:110)*Math.sin(a)).toFixed(1)} ${(150-(maj?100:110)*Math.cos(a)).toFixed(1)}L${(150+124*Math.sin(a)).toFixed(1)} ${(150-124*Math.cos(a)).toFixed(1)}" stroke="#3b3550" stroke-width="${maj?7:4}" stroke-linecap="round"/>`+(maj?`<text x="${(150+74*Math.sin(a)).toFixed(1)}" y="${(158-74*Math.cos(a)).toFixed(1)}" font-family="Fredoka" font-weight="700" font-size="22" text-anchor="middle" fill="#3b3550">${j*20}</text>`:'');}
+  h+=`<div id="pcp" class="clay" style="left:770px;top:470px;width:270px;height:270px"><svg viewBox="0 0 300 300" width="270" height="270" style="display:block"><circle cx="150" cy="150" r="146" fill="#fff6e3"/><circle cx="150" cy="150" r="146" fill="none" stroke="#2f80da" stroke-width="12"/><path d="M${(150+130*Math.sin(1.4)).toFixed(1)} ${(150-130*Math.cos(1.4)).toFixed(1)}A130 130 0 0 1 ${(150+130*Math.sin(2.094)).toFixed(1)} ${(150-130*Math.cos(2.094)).toFixed(1)}" stroke="#e0453a" stroke-width="10" fill="none"/>${tk}<text x="150" y="228" font-family="Fredoka" font-weight="700" font-size="24" text-anchor="middle" fill="#8a8f99">KM/H</text><g id="pai"><path d="M150 150L150 44" stroke="#e0453a" stroke-width="8" stroke-linecap="round"/></g><circle cx="150" cy="150" r="16" fill="#22222e"/></svg></div>`;
+  h+=legendeDiv('plg4',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  g('pwo').querySelectorAll(':scope>*').forEach(x=>{x.style.position='absolute';if(!x.style.left)x.style.left='0px';if(!x.style.top)x.style.top='0px';});
+  Object.assign(this,{mo:g('pmo'),ob:O.map((_,i)=>g('pob'+i)),sa:[...L.querySelectorAll('.psa')],li:[...L.querySelectorAll('.pli')],tr:[...L.querySelectorAll('.ptr')],fl:[...L.querySelectorAll('.pfl')],ai:g('pai'),cp:g('pcp')});g('plg4').textContent=D.legende||'';},
+ draw(t,bi){const e=this.etat(t),GY=this.GY,X=this.pos(t),v=this.vit(t);
+  this.mo.style.transform=`translate(${-((X*.08)%1080)}px,0)`;
+  // sapins et bosses : ils défilent à la vitesse du décor
+  const SP=330,W=9*SP;this.sa.forEach((s,j)=>{const w=s.offsetWidth,x=((j*SP-X)%W+W)%W-300;s.style.transform=`translate(${x}px,${GY-w*1.8+16}px)`;});
+  this.li.forEach((l,j)=>{const x=((j*420+180-X*1.0)%2940+2940)%2940-300;l.style.width=Math.min(260,30+v*.9)+'px';l.style.transform=`translate(${x}px,${GY+40+(j%3)*70}px)`;});
+  const fast=cl((v-60)/120);this.tr.forEach((l,j)=>{l.style.display=fast>0?'block':'none';l.style.opacity=fast;const ln=200+v*1.6;l.style.width=ln+'px';const x=((j*271-X*1.6)%1600+1600)%1600-500;l.style.transform=`translate(${x}px,${GY-360+rnd(j,77)*330}px)`;});
+  this.fl.forEach((f,j)=>{const y=((t*(60+30*(j%3))+rnd(j,72)*1400)%1400)+380,x=((rnd(j,73)*1300-X*.5-t*20)%1300+1300)%1300-110;f.style.transform=`translate(${x}px,${y}px)`;});
+  // l'objet : le précédent file vers la droite, le nouveau arrive de la gauche
+  this.ob.forEach(o=>o.style.display='none');
+  const put=(i,x)=>{const o=O[i],el=this.ob[i],fl=o.fig=='flocon',bob=fl?14*Math.sin(t*2.2):(o.v<100?Math.abs(Math.sin(t*(4+o.v/12)))*-12:jit(bi,600+i,2));
+   el.style.display='block';el.style.transformOrigin='50% 100%';el.style.transform=`translate(${x-235}px,${GY-306+(fl?-150:0)+bob}px) rotate(${fl?t*25:0}deg)`;};
+  if(e.prev>=0&&e.pq<1)put(e.prev,this.XC+1300*e.pq*e.pq);
+  put(e.cur,e.q!=null?lerp(-450,this.XC,e.q):this.XC);
+  // aiguille
+  this.ai.setAttribute('transform',`rotate(${(-120+240*cl(v/this.VMAX)+(v>20?jit(bi,610,1.2):0)).toFixed(2)} 150 150)`);
+  this.cp.style.transform=`translate(${jit(bi,611,1)}px,${jit(bi,612,1)}px)`;
+  tag('');fleche(0);}
+};
+QFIG.luge={vb:'0 50 240 110',s:PIS_F.luge};QFIG.vtt={vb:'40 30 180 130',s:PIS_F.vtt};QFIG.kl={vb:'0 80 240 80',s:PIS_F.kl};
+// ================= scène 45 : guirlande (chaque record de Noël tombe à côté du précédent ; une guirlande lumineuse s'enroule de bas en haut, l'étoile se pose au sommet ; un personnage de 1,7 m donne l'échelle) =================
+const GUI_F={   // w : largeur / hauteur ; p(y) : demi-largeur relative du profil à la hauteur y (0 bas → 1 haut) pour la guirlande
+ boule:{w:.71,p:y=>y>.9?.12:Math.sqrt(Math.max(0,1-Math.pow((y-.43)/.45,2)))*.48,s:`<rect x="58" y="0" width="26" height="22" rx="4" fill="#e8c14a"/><circle cx="71" cy="114" r="70" fill="#c4362c"/><path d="M8 100q63 30 126 0M4 128q67 30 134 0" stroke="#ffd23d" stroke-width="7" fill="none"/><ellipse cx="44" cy="80" rx="16" ry="26" fill="#ff8a7a" opacity=".6" transform="rotate(25 44 80)"/>`,vb:'0 0 142 200'},
+ sucre:{w:.42,p:y=>y>.75?.45:.14,s:`<path d="M30 200V60Q30 10 60 10Q84 10 84 40" stroke="#ffffff" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M30 200V60Q30 10 60 10Q84 10 84 40" stroke="#e0453a" stroke-width="20" fill="none" stroke-linecap="round" stroke-dasharray="12 12"/>`,vb:'10 0 84 200'},
+ pyramide:{w:.6,p:y=>.42-.22*y,s:`<rect x="10" y="176" width="100" height="24" fill="#8a5a33"/>${[0,1,2,3,4].map(j=>`<rect x="${18+j*8}" y="${150-j*28}" width="${84-j*16}" height="8" fill="#a8744a"/><path d="M${22+j*8} ${150-j*28}v-20M${98-j*8} ${150-j*28}v-20" stroke="#6e4526" stroke-width="4"/><circle cx="60" cy="${140-j*28}" r="7" fill="${['#e0453a','#2f80da','#4fb56c','#ffd23d','#8a5bd0'][j]}"/>`).join('')}<path d="M60 30V8M30 12h60" stroke="#6e4526" stroke-width="5"/><path d="M30 12l-12 6M90 12l12-6" stroke="#c98a4b" stroke-width="7" stroke-linecap="round"/>`,vb:'0 0 120 200'},
+ calendrier:{w:3.1,p:y=>.5,s:`<rect x="0" y="0" width="620" height="200" rx="10" fill="#c4362c"/>${Array.from({length:24},(_,j)=>{const c=j%8,r=Math.floor(j/8);return `<rect x="${22+c*75}" y="${20+r*60}" width="62" height="48" rx="6" fill="#fff6e3"/><text x="${53+c*75}" y="${55+r*60}" font-family="Fredoka" font-weight="700" font-size="28" text-anchor="middle" fill="#c4362c">${j+1}</text>`;}).join('')}`,vb:'0 0 620 200'},
+ bonhomme:{w:.62,p:y=>y<.45?.45:y<.75?.32:y<.92?.22:.2,s:`<circle cx="62" cy="158" r="44" fill="#ffffff"/><circle cx="62" cy="96" r="32" fill="#ffffff"/><circle cx="62" cy="48" r="24" fill="#ffffff"/><path d="M40 70q22 10 44 0l2 10q-24 10-48 0z" fill="#e0453a"/><path d="M82 72l14 26-12 4z" fill="#e0453a"/><rect x="42" y="2" width="40" height="22" rx="4" fill="#22222e"/><rect x="34" y="22" width="56" height="7" rx="3" fill="#22222e"/><circle cx="54" cy="44" r="3.5" fill="${NOIR}"/><circle cx="70" cy="44" r="3.5" fill="${NOIR}"/><path d="M62 50l18 4-18 3z" fill="#ff8a1e"/><circle cx="62" cy="96" r="4" fill="#22222e"/><circle cx="62" cy="150" r="4" fill="#22222e"/><circle cx="62" cy="170" r="4" fill="#22222e"/>`,vb:'0 0 124 200'},
+ chaussette:{w:.55,p:y=>y<.25?.5:.3,s:`<path d="M34 34h56v104q0 20 10 30q10 14-2 24q-16 10-42 0l-38-22q-14-10-8-28q8-16 24-20z" fill="#c4362c"/><rect x="28" y="6" width="68" height="34" rx="8" fill="#ffffff"/><path d="M34 70h56M34 100h56" stroke="#ffffff" stroke-width="8"/><path d="M84 18q16-20 6-14" stroke="#e8c14a" stroke-width="6" fill="none"/>`,vb:'0 0 110 200'},
+ sapin:{w:.55,p:y=>.5*(1-y)+.03,s:`<rect x="48" y="176" width="14" height="24" fill="#6e4526"/><path d="M55 0L82 52H68L96 110H76L108 180H2L34 110H14L42 52H28Z" fill="#2f7a4a"/>`,vb:'0 0 110 200'},
+ artificiel:{w:.3,p:y=>.48*(1-y)+.02,s:`<rect x="26" y="186" width="8" height="14" fill="#8a8f99"/>${Array.from({length:8},(_,j)=>{const y0=186-j*22,w=28-j*3.2;return `<path d="M${30-w} ${y0}L30 ${y0-40}L${30+w} ${y0}Z" fill="${j%2?'#3f9a58':'#2f7a4a'}"/>`;}).join('')}<path d="M30 6v-6" stroke="#8a8f99" stroke-width="3"/>`,vb:'0 0 60 200'},
+ gubbio:{w:1.6,p:y=>.32*(1-y)+.01,s:`<path d="M0 200L70 90L120 120L170 30L230 100L260 80L320 200Z" fill="#4a5a3a"/><path d="M170 30l-20 26 10-2 10 10 8-14 12 4z" fill="#6a7a5a"/>${Array.from({length:28},(_,j)=>{const r=Math.floor(Math.sqrt(j*2)),y=36+r*22;const c=j-r*(r+1)/2;return `<circle cx="${160+(c-r/2)*16}" cy="${y}" r="4" fill="#fff3a0"/>`;}).join('')}`,vb:'0 0 320 200'},
+};
+const GUI_PERSO=`<rect x="34" y="128" width="14" height="72" rx="6" fill="#3b3550"/><rect x="52" y="128" width="14" height="72" rx="6" fill="#3b3550"/><rect x="28" y="62" width="44" height="76" rx="18" fill="#2f80da"/><circle cx="50" cy="36" r="24" fill="#f2c29b"/><path d="M26 32q4-28 26-26q20 2 22 26q-10-12-24-10q-14-2-24 10z" fill="#e0453a"/><circle cx="74" cy="12" r="8" fill="#ffffff"/>`;
+const GUI_ETOILE=`<path d="M50 4l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 37l32-3z" fill="#ffd23d" stroke="#e6a800" stroke-width="3" stroke-linejoin="round"/>`;
+SCENES.guirlande={
+ GY:1120,XC:560,HP:560,WP:880,
+ init(){this.A=rythme();
+  this.S=O.map(o=>{const F=GUI_F[o.fig];return Math.min(this.HP/o.h,this.WP/(o.h*F.w));});
+  const X=this.X=[0];for(let i=1;i<N;i++){const wa=O[i-1].h*GUI_F[O[i-1].fig].w,wb=O[i].h*GUI_F[O[i].fig].w;X[i]=X[i-1]+wa/2+wb/2+.12*Math.max(wa,wb);}
+  O.forEach((o,i)=>{const a=i?this.A[i]:1,t0=i?T[i]:0;
+   evObj(i,i?t0+.4*a:0,{cs:i?t0+.4*a:-9,dur:.6*a,de:i?O[i-1].h:0,...(o.aff||{})});
+   if(i){SONS.push({t:t0,s:'whoosh',d:.3*a/V,fc:600,g:.28},{t:t0+.35*a,s:'plop',big:.2+.5*i/N,g:.5},{t:t0+.95*a,s:'pip',g:.25},{t:t0+.98*a,s:'note',k:i,g:.25});
+    for(let j=0;j<8;j++)SONS.push({t:t0+(.42+.5*j/8)*a,s:'toc',f:1400+j*90,g:.12});}
+   else SONS.push({t:.02,s:'plop',big:.2,g:.45});});
+  if(FT.length)SONS.push({t:FT[0]+.3,s:'accord',g:.15});},
+ etat(t){if(RB||(FT.length&&t>=FT[0]))return {s:this.S[N-1],C:this.X[N-1],k:N-1,gq:1};
+  const {k,a,v}=sortie(t,this.A);if(!k)return {s:this.S[0],C:this.X[0],k:0,gq:1,sq:t+.15};
+  const z=eio(cl(v/(.35*a)));return {s:llog(this.S[k-1],this.S[k],z),C:lerp(this.X[k-1],this.X[k],z),k,dq:cl((v-.05*a)/(.3*a)),sq:v-.35*a,gq:cl((v-.42*a)/(.5*a)),stq:v-.95*a};},
+ build(L){const GY=this.GY;let h='';
+  for(let j=0;j<24;j++){const r=4+rnd(j,81)*8;h+=`<div class="star gst2" style="width:${r}px;height:${r}px"></div>`;}
+  h+=`<div class="clay" style="left:-40px;top:${GY-10}px;width:1160px;height:900px;border-radius:30px;background:#4e66a3"></div><div class="clay" style="left:-40px;top:${GY-14}px;width:1160px;height:30px;border-radius:15px;background:#e6eff9"></div>`;
+  O.forEach((o,i)=>{const F=GUI_F[o.fig];h+=`<div id="gob${i}" class="clay" style="display:none">${svgf(F.vb,F.s)}</div>`;});
+  h+=`<svg id="ggu" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg>`;
+  h+=`<div id="get" class="clay" style="display:none">${svgf('0 0 100 100',GUI_ETOILE)}</div><div id="gpe" class="clay">${svgf('0 0 100 200',GUI_PERSO)}</div>`;
+  h+=legendeDiv('glg2',418);
+  L.innerHTML=h;const g=id=>document.getElementById(id);
+  Object.assign(this,{ob:O.map((_,i)=>g('gob'+i)),gu:g('ggu'),et:g('get'),pe:g('gpe'),st:[...L.querySelectorAll('.gst2')]});g('glg2').textContent=D.legende||'';},
+ draw(t,bi){const e=this.etat(t),s=e.s,GY=this.GY,XC=this.XC;
+  this.st.forEach((x,j)=>{x.style.opacity=.4+.6*Math.abs(Math.sin(2*Math.PI*t/LT*Math.round(LT/3)*(1+j%2)+j));x.style.transform=`translate(${rnd(j,82)*1060}px,${440+rnd(j,83)*560}px)`;});
+  this.ob.forEach(x=>x.style.display='none');let g='';
+  for(let j=0;j<=e.k;j++){const o=O[j],F=GUI_F[o.fig],hh=o.h*s,ww=hh*F.w,x=XC+(this.X[j]-e.C)*s;
+   if(hh<2||x+ww/2<-30||x-ww/2>1110)continue;
+   let dy=0,[sx,sy]=[1,1];const cur=j==e.k;
+   if(cur&&e.dq!=null&&e.dq<1)dy=-(1-e.dq*e.dq)*1400;
+   if(cur&&e.sq!=null&&e.sq>=0)[sx,sy]=ecrase(e.sq);
+   const el=this.ob[j];el.style.display='block';el.style.width=ww+'px';el.style.height=hh+'px';el.style.transformOrigin='50% 100%';
+   el.style.transform=`translate(${x-ww/2+jit(bi,j*7+1,1)}px,${GY-hh+dy+jit(bi,j*7+2,1)}px) scale(${sx},${sy})`;
+   // guirlande : zigzag de bas en haut autour du profil, ampoules qui s'allument
+   const gq=cur?e.gq:1;if(gq>0&&!dy&&hh>30){const tours=o.fig=='calendrier'?4:7,n=tours*16,m=Math.floor(n*gq);let d='',bulbs='';
+    for(let q=0;q<=m;q++){const u=q/n,y=GY-hh*(.04+.9*u),ang=u*tours*2*Math.PI,px=x+Math.sin(ang)*F.p(.04+.9*u)*ww;d+=(q?'L':'M')+px.toFixed(1)+' '+(y+6*Math.cos(ang)).toFixed(1);
+     if(q%4==2){const c=['#ffd23d','#e0453a','#7fd4ff','#4fb56c'][(q>>2)%4],on=(Math.floor(t*4)+(q>>2))%3?1:.45;bulbs+=`<circle cx="${px.toFixed(1)}" cy="${(y+6*Math.cos(ang)+5).toFixed(1)}" r="${Math.max(2.5,Math.min(9,hh/60)).toFixed(1)}" fill="${c}" opacity="${on}"/>`;}}
+    g+=`<path d="${d}" stroke="#2f5a2a" stroke-width="${Math.max(1.5,Math.min(4,hh/150)).toFixed(1)}" fill="none" opacity=".85"/>${bulbs}`;}
+  }
+  this.gu.innerHTML=g;
+  // étoile au sommet du record en cours
+  const o=O[e.k],hh=o.h*s,st=this.et,sq=e.stq!=null?e.stq:9;if((e.gq>=1&&e.dq==null)||sq>=0){const w=Math.max(60,Math.min(150,hh*.18)),[ex,ey]=sq<.6?ecrase(sq):[1,1];st.style.display='block';st.style.width=st.style.height=w+'px';st.style.transformOrigin='50% 100%';
+   st.style.transform=`translate(${XC-w/2+jit(bi,901,1)}px,${GY-hh-w*.78+jit(bi,902,1)}px) scale(${ex*back(cl(sq/.3))},${ey*back(cl(sq/.3))}) rotate(${4*Math.sin(t*3)}deg)`;}else st.style.display='none';
+  // personnage de 1,7 m, à droite du record, à la même échelle
+  const ph=1.7*s,pw=ph/2,wcur=o.h*s*GUI_F[o.fig].w;this.pe.style.display=ph>3?'block':'none';this.pe.style.width=pw+'px';this.pe.style.height=ph+'px';this.pe.style.transform=`translate(${Math.min(1040,XC+wcur/2+12)}px,${GY-ph}px)`;
+  tag(ph<40?'TOI':'',Math.min(1000,XC+wcur/2+12+pw/2),GY-ph-60,bi);fleche(0);}
+};
+QFIG.bonhomme={vb:'0 0 124 200',s:GUI_F.bonhomme.s};QFIG.chaussette={vb:'0 0 110 200',s:GUI_F.chaussette.s};QFIG.sapin={vb:'0 0 110 200',s:GUI_F.sapin.s};

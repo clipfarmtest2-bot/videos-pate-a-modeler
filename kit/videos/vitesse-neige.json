@@ -1,0 +1,144 @@
+{
+ "id": "vitesse-neige",
+ "scene": "intro",
+ "base": "piste",
+ "vitesse": 1.0,
+ "rythme": true,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE LE RECORD :",
+  "sq": "QUI VA LE PLUS VITE<br>SUR LA NEIGE ?",
+  "c": [
+   "luge",
+   "vtt",
+   "kl"
+  ]
+ },
+ "legende": "RECORDS DE VITESSE SUR NEIGE ET GLACE",
+ "fond": [
+  "#1f2f62",
+  "#23356a",
+  "#273b72",
+  "#2b417a",
+  "#273b72",
+  "#23356a"
+ ],
+ "objets": [
+  {
+   "nom": "LE FLOCON DE NEIGE",
+   "fig": "flocon",
+   "v": 4,
+   "texte": "≈ 2 À 6 KM/H",
+   "info": "JUSQU'À ≈ 14 KM/H S'IL EST GIVRÉ",
+   "titre": [
+    "DE LA PLUS LENTE…",
+    "À LA PLUS RAPIDE"
+   ]
+  },
+  {
+   "nom": "LE CHIEN DE TRAÎNEAU",
+   "fig": "chien",
+   "v": 36,
+   "texte": "32 À 40 KM/H",
+   "info": "EN ÉQUIPE DE COURSE",
+   "dt": 8.8
+  },
+  {
+   "nom": "LE PATINEUR DE VITESSE",
+   "fig": "patineur",
+   "v": 54,
+   "texte": "≈ 54 KM/H",
+   "info": "500 M EN 33,61 S : LE RECORD",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE RENNE",
+   "fig": "renne",
+   "v": 80,
+   "texte": "JUSQU'À 80 KM/H",
+   "info": "IL MIGRE JUSQU'À 1 200 KM PAR AN",
+   "dt": 3.6,
+   "titre": [
+    "ET LE RENNE",
+    "DU PÈRE NOËL ?"
+   ]
+  },
+  {
+   "nom": "LA LUGE",
+   "fig": "luge",
+   "v": 154,
+   "texte": "154 KM/H",
+   "info": "ALLONGÉ, LES PIEDS DEVANT !",
+   "dt": 3.6,
+   "titre": [
+    "ON ACCÉLÈRE…",
+    "ENCORE !"
+   ]
+  },
+  {
+   "nom": "LE SKIEUR DE DESCENTE",
+   "fig": "descente",
+   "v": 161.9,
+   "texte": "161,9 KM/H",
+   "info": "RECORD EN COUPE DU MONDE (2013)",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE SNOWBOARD",
+   "fig": "snowboard",
+   "v": 201.9,
+   "texte": "201,9 KM/H",
+   "info": "UN RECORD DE 1999 !",
+   "dt": 3.6,
+   "titre": [
+    "PLUS DE",
+    "200 KM/H !"
+   ]
+  },
+  {
+   "nom": "LE VTT SUR LA NEIGE",
+   "fig": "vtt",
+   "v": 227.7,
+   "texte": "227,7 KM/H",
+   "info": "À VÉLO, SUR LA NEIGE (2017) !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE SKI DE VITESSE",
+   "fig": "kl",
+   "v": 255.5,
+   "texte": "255,5 KM/H !",
+   "info": "RECORD DU MONDE (2023)",
+   "dt": 4.5,
+   "titre": [
+    "RÉPONSE : C !",
+    "LE SKI DE VITESSE"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "LE SKI DE VITESSE",
+   "texte": "255,5 KM/H, LE RECORD"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Qui va le plus vite sur la neige ? 9 records d'hiver",
+  "description": "Vitesses sur neige et glace : un flocon tombe à ≈ 2 à 6 km/h, jusqu'à ≈ 14 km/h s'il est givré (Country Life), un chien de traîneau de course 32 à 40 km/h (Mushing), un patineur de vitesse ≈ 54 km/h de moyenne sur le record du 500 m en 33,61 s (Guinness World Records, 2019), un renne jusqu'à 80 km/h (Animal Diversity Web, Live Science), la luge 154 km/h (Manuel Pfister, Whistler), la descente en Coupe du monde 161,9 km/h (Johan Clarey, Wengen 2013, Guinness World Records), le snowboard 201,9 km/h (Darren Powell, 1999, Guinness World Records), le VTT sur neige 227,7 km/h (Éric Barone, Vars 2017) et le ski de vitesse 255,5 km/h, record du monde de Simon Billy à Vars en 2023. Vitesses du flocon, du chien et du renne : ordres de grandeur (estimations). Tu avais deviné ?",
+  "hashtags": [
+   "#noel",
+   "#ski",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}

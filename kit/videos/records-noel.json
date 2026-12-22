@@ -1,0 +1,174 @@
+{
+ "id": "records-noel",
+ "scene": "intro",
+ "base": "guirlande",
+ "vitesse": 1.0,
+ "rythme": true,
+ "intro": {
+  "type": "quiz",
+  "dur": 5.2,
+  "q": "DEVINE LE RECORD :",
+  "sq": "QUEL RECORD DE NOËL<br>EST LE PLUS GRAND ?",
+  "c": [
+   "bonhomme",
+   "chaussette",
+   "sapin"
+  ]
+ },
+ "legende": "RECORDS DE NOËL (À LA MÊME ÉCHELLE)",
+ "fond": [
+  "#1c2654",
+  "#1f2a5a",
+  "#222e60",
+  "#253266",
+  "#222e60",
+  "#1f2a5a"
+ ],
+ "objets": [
+  {
+   "nom": "LA BOULE DE NOËL",
+   "fig": "boule",
+   "h": 6.59,
+   "aff": {
+    "n": 6.59,
+    "dec": 2,
+    "suf": " M"
+   },
+   "info": "ELLE PÈSE 1 100 KG",
+   "titre": [
+    "DU PLUS PETIT…",
+    "AU PLUS GRAND"
+   ]
+  },
+  {
+   "nom": "LE SUCRE D'ORGE",
+   "fig": "sucre",
+   "h": 11.15,
+   "aff": {
+    "n": 11.15,
+    "dec": 2,
+    "suf": " M"
+   },
+   "info": "10 CM D'ÉPAISSEUR",
+   "dt": 8.8
+  },
+  {
+   "nom": "LA PYRAMIDE DE NOËL",
+   "fig": "pyramide",
+   "h": 20,
+   "aff": {
+    "n": 20,
+    "suf": " M"
+   },
+   "info": "6 ÉTAGES !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE CALENDRIER DE L'AVENT",
+   "fig": "calendrier",
+   "h": 23,
+   "aff": {
+    "n": 23,
+    "suf": " M DE HAUT"
+   },
+   "info": "ET 71 M DE LARGE !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE BONHOMME DE NEIGE",
+   "fig": "bonhomme",
+   "h": 37.21,
+   "aff": {
+    "n": 37.21,
+    "dec": 2,
+    "suf": " M"
+   },
+   "info": "EN FAIT, UNE BONNE FEMME DE NEIGE !",
+   "dt": 3.6,
+   "titre": [
+    "ET DANS",
+    "LA NEIGE…"
+   ]
+  },
+  {
+   "nom": "LA CHAUSSETTE",
+   "fig": "chaussette",
+   "h": 51.35,
+   "aff": {
+    "n": 51.35,
+    "dec": 2,
+    "suf": " M"
+   },
+   "info": "21 M DE LARGE !",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE SAPIN COUPÉ",
+   "fig": "sapin",
+   "h": 64.6,
+   "aff": {
+    "n": 64.6,
+    "dec": 1,
+    "suf": " M"
+   },
+   "info": "C'ÉTAIT EN 1950 !",
+   "dt": 3.6,
+   "titre": [
+    "ET LES",
+    "SAPINS ?"
+   ]
+  },
+  {
+   "nom": "LE SAPIN ARTIFICIEL",
+   "fig": "artificiel",
+   "h": 72.1,
+   "aff": {
+    "n": 72.1,
+    "dec": 1,
+    "suf": " M"
+   },
+   "info": "AU SRI LANKA, EN 2016",
+   "dt": 3.6
+  },
+  {
+   "nom": "LE SAPIN DE GUBBIO",
+   "fig": "gubbio",
+   "h": 650,
+   "aff": {
+    "n": 650,
+    "pre": "PLUS DE ",
+    "suf": " M"
+   },
+   "info": "DES LUMIÈRES SUR UNE MONTAGNE !",
+   "dt": 4.5,
+   "titre": [
+    "RÉPONSE : C !",
+    "LE SAPIN"
+   ]
+  }
+ ],
+ "fin": [
+  {
+   "dt": 4.5,
+   "titre": [
+    "DEVINÉ ? ÉCRIS-LE",
+    "EN COMMENTAIRE !"
+   ],
+   "nom": "LE SAPIN DE GUBBIO",
+   "texte": "PLUS DE 650 M DE HAUT"
+  }
+ ],
+ "queue": 2.5,
+ "publication": {
+  "titre": "Quel record de Noël est le plus grand ? 9 records géants",
+  "description": "Records de Noël : boule de 6,59 m et 1 100 kg (Dubai Mall, 2018, The National), sucre d'orge de 11,15 m (1998), pyramide de Noël de 20 m (Tangerhütte, Allemagne), calendrier de l'Avent de 23 m de haut et 71 m de large (gare de St Pancras, Londres, 2007), bonne femme de neige de 37,21 m (Bethel, Maine, 2008), chaussette de 51,35 m (Carrara, Italie, 2011), sapin coupé de 64,6 m (Seattle, 1950), sapin artificiel de 72,1 m (Colombo, Sri Lanka, 2016), tous homologués par Guinness World Records, et le sapin lumineux de Gubbio, en Italie : des lumières dessinées sur le mont Ingino, sur 650 à 750 m de haut selon les sources (estimation). Le personnage mesure 1,70 m pour l'échelle. Tu avais deviné ?",
+  "hashtags": [
+   "#noel",
+   "#record",
+   "#comparaison",
+   "#lesaviezvous",
+   "#satisfaisant",
+   "#stopmotion"
+  ]
+ }
+}
