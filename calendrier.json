@@ -197,6 +197,18 @@
    "heure": "18:00",
    "id": "mini-animaux",
    "titre": "Les plus petits animaux du monde, en cadeaux !"
+  },
+  {
+   "date": "2026-12-28",
+   "heure": "18:00",
+   "id": "apnee-animaux",
+   "titre": "3 h 42 sans respirer ? Le champion va te couper le souffle"
+  },
+  {
+   "date": "2027-01-01",
+   "heure": "18:00",
+   "id": "annee-planetes",
+   "titre": "Bonne année ! Mais sur Neptune, une année dure 165 ans"
   }
  ],
  "sujets_traites": [
@@ -245,7 +257,9 @@
   "temps de décomposition des déchets dans la mer (journal ≈ 6 semaines → fil de pêche 600 ans, fin : verre ≈ 1 million d'années)",
   "plus petits animaux du monde (grenouille puce 7,1 mm → serpent-fil ≈ 10 cm, pièce de 1 centime pour l'échelle, fin : plus petite qu'un centime)",
   "vitesses sur neige et glace, quiz (flocon ≈ 2 à 6 km/h → ski de vitesse 255,5 km/h) — vidéo de Noël faite, publiée à la main par l'utilisateur, ne pas la programmer",
-  "records Guinness de Noël par la taille, quiz (boule 6,59 m → sapin lumineux de Gubbio plus de 650 m) — vidéo de Noël faite, publiée à la main par l'utilisateur, ne pas la programmer"
+  "records Guinness de Noël par la taille, quiz (boule 6,59 m → sapin lumineux de Gubbio plus de 650 m) — vidéo de Noël faite, publiée à la main par l'utilisateur, ne pas la programmer",
+  "apnée des animaux, temps sans respirer (toi ≈ 30 s à 1 min → baleine à bec de Cuvier 222 min = 3 h 42, fin : et toi ?)",
+  "durée d'une année sur chaque planète (Mercure 88 jours → Neptune ≈ 165 ans → Pluton ≈ 248 ans, fin : Neptune n'a fait qu'un tour depuis sa découverte, 1846 → 2011)"
  ],
  "scenes_utilisees": [
   "barres v (piles de pièces) — argent",
@@ -293,7 +307,9 @@
   "souche (un déchet tombe à côté d'une souche, les cernes s'ajoutent, 1 cerne = 1 an, le déchet vieillit puis s'émiette) — déchets",
   "cadeau (paquet cadeau qui tombe, couvercle qui s'envole, mini-animal qui sort ; pièce de 1 centime à l'échelle) — mini-animaux",
   "piste (descente enneigée vue de côté, sapins qui défilent à la vitesse réelle relative, compteur à aiguille) + quiz — vitesses sur la neige (manuelle)",
-  "guirlande (chaque record tombe, une guirlande lumineuse s'enroule de bas en haut, étoile au sommet, personnage de 1,7 m pour l'échelle) + quiz — records de Noël (manuelle)"
+  "guirlande (chaque record tombe, une guirlande lumineuse s'enroule de bas en haut, étoile au sommet, personnage de 1,7 m pour l'échelle) + quiz — records de Noël (manuelle)",
+  "apnee (l'animal plonge, 1 bulle = 1 minute : les bulles s'enroulent en spirale autour de lui, puis l'animal et sa spirale remontent à la surface) — apnée",
+  "orbite (chaque planète fait un tour du Soleil, feu d'artifice « bonne année » à l'arrivée, la caméra recule, les anciennes planètes tournent à leur vraie vitesse relative) — année des planètes"
  ],
  "idees_en_reserve": []
 }

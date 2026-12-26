@@ -1,0 +1,26 @@
+{
+ "id": "annee-planetes",
+ "scene": "orbite",
+ "legende": "1 TOUR DU SOLEIL = 1 ANNÉE",
+ "fond": ["#0e1030", "#10123a", "#121442", "#14164a", "#161852", "#181a5a"],
+ "objets": [
+  {"nom": "MERCURE", "couleur": "#a7a29c", "taille": 84, "dist": 57.9, "P": 88, "aff": {"n": 88, "suf": " JOURS"}, "titre": ["1 AN SUR NEPTUNE", "DURE 165 ANS !"]},
+  {"nom": "VÉNUS", "couleur": "#e6c77e", "taille": 104, "dist": 108.2, "P": 225, "aff": {"n": 225, "suf": " JOURS"}, "dt": 1.8},
+  {"nom": "LA TERRE", "look": "terre", "taille": 106, "dist": 149.6, "P": 365, "aff": {"n": 365, "suf": " JOURS = 1 AN"}, "dt": 1.8},
+  {"nom": "MARS", "look": "mars", "taille": 92, "dist": 228.0, "P": 687, "aff": {"n": 687, "suf": " JOURS"}, "dt": 1.9, "titre": ["ET PLUS ON EST", "LOIN, PLUS C'EST…"]},
+  {"nom": "JUPITER", "look": "jupiter", "taille": 160, "dist": 778.5, "P": 4333, "aff": {"n": 11.9, "dec": 1, "pre": "≈ ", "suf": " ANS"}, "dt": 3.1},
+  {"nom": "SATURNE", "couleur": "#e3cf98", "anneau": true, "taille": 138, "dist": 1432.0, "P": 10756, "aff": {"n": 29.5, "dec": 1, "pre": "≈ ", "suf": " ANS"}, "dt": 3.1},
+  {"nom": "URANUS", "couleur": "#9fe0e6", "taille": 124, "dist": 2867.0, "P": 30687, "aff": {"n": 84, "pre": "≈ ", "suf": " ANS"}, "dt": 3.1, "titre": ["UN SEUL ANNIV'", "DANS TA VIE…"]},
+  {"nom": "NEPTUNE", "look": "neptune", "neptune": true, "taille": 122, "dist": 4515.0, "P": 60190, "aff": {"n": 165, "pre": "≈ ", "suf": " ANS"}, "dt": 3.2},
+  {"nom": "PLUTON (PLANÈTE NAINE)", "couleur": "#d8c3a8", "taille": 70, "dist": 5906.4, "P": 90560, "aff": {"n": 248, "pre": "≈ ", "suf": " ANS"}, "dt": 3.8, "titre": ["ET LA PLUS", "LENTE DE TOUTES…"]}
+ ],
+ "fin": [
+  {"dt": 4.5, "titre": ["DEPUIS 1846,", "NEPTUNE A FAIT…"], "nom": "1 SEUL TOUR !", "texte": "BOUCLÉ EN JUILLET 2011"}
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "Bonne année ! Mais sur Neptune, une année dure 165 ans",
+  "description": "Une année = le temps pour faire un tour complet du Soleil. Mercure 88 jours, Vénus 225 jours, Terre 365 jours, Mars 687 jours, Jupiter ≈ 11,9 ans (4 333 jours), Saturne ≈ 29,5 ans (10 756 jours), Uranus ≈ 84 ans (30 687 jours), Neptune ≈ 165 ans (60 190 jours) (NASA Space Place) et la planète naine Pluton ≈ 248 ans (90 560 jours, NASA NSSDC). Découverte en septembre 1846, Neptune a bouclé son premier tour depuis sa découverte le 11 juillet 2011 (ESA/Hubble, NASA). Distances au Soleil : NASA NSSDC ; orbites dessinées en cercles, tailles des planètes pas à l'échelle. Bonne année 2027 ! Quel âge aurais-tu sur Mars ?",
+  "hashtags": ["#bonneannee", "#espace", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}

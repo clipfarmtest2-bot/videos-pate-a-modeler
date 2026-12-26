@@ -29,6 +29,8 @@ les `titre` (2 lignes en haut), les `note`, la `fin` et la `publication`. `dt` =
 | `balance` | fourmis-humain.json | `fig` (objet pesé), `aff` |
 | `remplit` | gouttes-piscine.json | `fig` (goutte, cuillere, verre, bouteille, seau, baignoire, cube, piscine, olympique), `vol` (mL), `aff` |
 | `horloge` | compter-milliard.json | `n` (nombre atteint = secondes), `texte` (durée affichée) ; `legende` |
+| `apnee` | apnee-animaux.json | `min` (minutes = nombre de bulles), `fig` (toi, hippo, loutre, castor, manchot, cachalot, phoque, elephantmer, baleinebec), `aff` ou `texte` |
+| `orbite` | annee-planetes.json | `P` (année en jours), `dist` (millions de km), `taille` (px), `look` ou `couleur`, `anneau`, `neptune` (repère de la fin), `aff` |
 
 Les bruitages sont fabriqués automatiquement à partir du minutage.
 

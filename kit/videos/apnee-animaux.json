@@ -1,0 +1,26 @@
+{
+ "id": "apnee-animaux",
+ "scene": "apnee",
+ "legende": "1 BULLE = 1 MINUTE SANS RESPIRER",
+ "fond": ["#4fb0dc", "#3e98cc", "#2f7fb8", "#2468a0", "#1b5288", "#143f70"],
+ "objets": [
+  {"nom": "TOI", "fig": "toi", "min": 0.75, "texte": "≈ 30 S À 1 MIN", "titre": ["3 H 42 SANS", "RESPIRER ?!"]},
+  {"nom": "L'HIPPOPOTAME", "fig": "hippo", "min": 5, "aff": {"pre": "JUSQU'À ", "suf": " MIN"}, "dt": 1.8},
+  {"nom": "LA LOUTRE DE RIVIÈRE", "fig": "loutre", "min": 8, "aff": {"pre": "JUSQU'À ", "suf": " MIN"}, "dt": 1.8},
+  {"nom": "LE CASTOR", "fig": "castor", "min": 15, "aff": {"pre": "JUSQU'À ", "suf": " MIN"}, "dt": 1.9, "titre": ["ET ÇA GRIMPE", "TRÈS VITE…"]},
+  {"nom": "LE MANCHOT EMPEREUR", "fig": "manchot", "min": 32.2, "aff": {"pre": "RECORD : ", "suf": " MIN", "dec": 1}, "dt": 3.1},
+  {"nom": "LE CACHALOT", "fig": "cachalot", "min": 90, "aff": {"pre": "≈ ", "suf": " MIN"}, "dt": 3.1, "titre": ["UN MATCH DE FOOT", "SANS RESPIRER !"]},
+  {"nom": "LE PHOQUE DE WEDDELL", "fig": "phoque", "min": 96, "aff": {"pre": "JUSQU'À ", "suf": " MIN"}, "dt": 3.0},
+  {"nom": "L'ÉLÉPHANT DE MER", "fig": "elephantmer", "min": 120, "aff": {"pre": "≈ ", "suf": " MIN"}, "dt": 3.0},
+  {"nom": "LA BALEINE À BEC DE CUVIER", "fig": "baleinebec", "min": 222, "aff": {"suf": " MIN !"}, "dt": 3.8, "titre": ["LE CHAMPION", "DES MAMMIFÈRES"], "note": "3 H 42 SOUS L'EAU !", "noteA": 2.3}
+ ],
+ "fin": [
+  {"dt": 4.4, "titre": ["ET TOI, TU", "TIENS COMBIEN ?"], "nom": "ET TOI ?", "texte": "≈ 30 S… ELLE : 222 MIN !"}
+ ],
+ "queue": 2.6,
+ "publication": {
+  "titre": "3 h 42 sans respirer ? Le champion va te couper le souffle",
+  "description": "Combien de temps sous l'eau sans respirer ? Toi : la plupart des gens tiennent ≈ 30 s, et moins d'1 min sans entraînement (Outside, Forest Preserve District of Will County). Hippopotame jusqu'à 5 min (National Geographic, PBS), loutre de rivière jusqu'à 8 min (US Department of the Interior), castor jusqu'à 15 min (National Geographic Kids), manchot empereur 32,2 min, record des oiseaux (Guinness World Records), cachalot ≈ 90 min (Natural History Museum de Londres), phoque de Weddell : plongées enregistrées de 96 min (WHOI, 2024), éléphant de mer jusqu'à ≈ 2 h (BBC Wildlife, UC San Diego) et baleine à bec de Cuvier 222 min, soit 3 h 42, record des mammifères (Guinness World Records, 2020). Ce sont des maximums observés ou des estimations, qui varient selon les individus. Ne retiens jamais ton souffle sous l'eau sans surveillance ! Toi, tu tiens combien ?",
+  "hashtags": ["#animaux", "#ocean", "#comparaison", "#lesaviezvous", "#satisfaisant", "#stopmotion"]
+ }
+}
